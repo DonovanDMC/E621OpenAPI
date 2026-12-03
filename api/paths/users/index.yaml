@@ -73,4 +73,4 @@ responses:
           items:
             oneOf:
               - $ref: "../../components/schemas/models/User.yml"
-              - $ref: "../../components/schemas/models/FullCurrentUser.yml"
+              - $ref: "../../components/schemas/models/CurrentUser.yml"
