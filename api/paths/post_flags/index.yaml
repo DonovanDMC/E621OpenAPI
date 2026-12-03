@@ -30,10 +30,6 @@ parameters:
     schema:
       type: string
   - in: query
-    name: search[type]
-    schema:
-      type: string
-  - in: query
     name: search[is_resolved]
     schema:
       type: boolean

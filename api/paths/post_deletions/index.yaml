@@ -1,0 +1,63 @@
+summary: Post Deletions Index
+operationId: post_deletions#index
+tags:
+  - Post Deletions
+description: Only lists deletions that haven't been undone, unless `search[is_undeleted]`, `search[undeleted_at]`, `search[id]` or `search[post_id]` is given.
+parameters:
+  - $ref: "../../components/parameters/query/limit.yaml"
+  - $ref: "../../components/parameters/query/page.yaml"
+  - $ref: "../../components/parameters/query/id.yaml"
+  - $ref: "../../components/parameters/query/ipAddr.yaml"
+  - $ref: "../../components/parameters/query/order.yaml"
+  - in: query
+    name: search[reason_matches]
+    schema:
+      type: string
+  - in: query
+    name: search[deleter_id]
+    schema:
+      type: integer
+  - in: query
+    name: search[deleter_name]
+    schema:
+      type: string
+  - in: query
+    name: search[uploader_id]
+    schema:
+      type: integer
+  - in: query
+    name: search[uploader_name]
+    schema:
+      type: string
+  - in: query
+    name: search[post_id]
+    description: Comma separated list of post ids.
+    schema:
+      type: string
+  - in: query
+    name: search[post_tags_match]
+    description: Only usable by Member+. See [Search Syntax](https://e621.wiki/searching/).
+    schema:
+      type: string
+  - in: query
+    name: search[is_undeleted]
+    description: "`any` includes both."
+    schema:
+      type: string
+      enum:
+        - "true"
+        - "false"
+        - any
+  - in: query
+    name: search[undeleted_at]
+    schema:
+      type: string
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: array
+          items:
+            $ref: "../../components/schemas/models/PostDeletion.yml"

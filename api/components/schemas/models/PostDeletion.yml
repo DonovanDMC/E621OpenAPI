@@ -1,0 +1,36 @@
+type: object
+required:
+  - id
+  - post_id
+  - deleter_id
+  - undeleter_id
+  - reason
+  - is_undeleted
+  - source_post_flag_id
+  - created_at
+  - undeleted_at
+properties:
+  id:
+    type: integer
+  post_id:
+    type: integer
+  deleter_id:
+    type: integer
+  undeleter_id:
+    type: integer
+    nullable: true
+  reason:
+    type: string
+  is_undeleted:
+    type: boolean
+  source_post_flag_id:
+    type: integer
+    nullable: true
+    description: The deletion flag this was copied from, for deletions made before post deletions existed.
+  created_at:
+    type: string
+    format: date-time
+  undeleted_at:
+    type: string
+    format: date-time
+    nullable: true

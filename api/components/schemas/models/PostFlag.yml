@@ -7,7 +7,6 @@ required:
   - is_resolved
   - updated_at
   - is_deletion
-  - type
 properties:
   id:
     type: integer
@@ -29,11 +28,7 @@ properties:
     format: date-time
   is_deletion:
     type: boolean
-  type:
-    type: string
-    enum:
-      - flag
-      - deletion
+    description: Always false. Deletions are post deletions now.
   note:
     type: string
     description: Only visible to creator and Janitor+

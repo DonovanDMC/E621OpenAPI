@@ -69,7 +69,6 @@
   "staff/automod_rules#*": "JSON intentionally disabled",
   "tickets#create": "JSON intentionally disabled",
 
-  "deleted_posts#index": "Doesn't support JSON",
   "post_set_maintainers#*": "Doesn't support JSON",
   "forum_categories#*": "Doesn't support JSON",
   "meta_searches#*": "Doesn't support JSON",

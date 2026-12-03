@@ -1,0 +1,15 @@
+summary: Get Post Deletion
+operationId: post_deletions#show
+tags:
+  - Post Deletions
+parameters:
+  - $ref: "../../components/parameters/path/id.yaml"
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/models/PostDeletion.yml"
+  404:
+    $ref: "../../components/responses/notFound.yaml"

@@ -239,6 +239,8 @@ components:
       $ref: "./components/schemas/models/PostApproval.yml"
     PostData:
       $ref: "./components/schemas/models/PostData.yml"
+    PostDeletion:
+      $ref: "./components/schemas/models/PostDeletion.yml"
     PostDisapproval:
       $ref: "./components/schemas/models/PostDisapproval.yml"
     PostEvent:
@@ -891,6 +893,13 @@ paths:
   /post_events.json:
     get:
       $ref: "./paths/post_events/index.yaml"
+
+  /post_deletions.json:
+    get:
+      $ref: "./paths/post_deletions/index.yaml"
+  /post_deletions/{id}.json:
+    get:
+      $ref: "./paths/post_deletions/show.yaml"
 
   /post_flags.json:
     get:

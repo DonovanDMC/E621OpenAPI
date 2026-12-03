@@ -36,7 +36,7 @@ requestBody:
               - %STAFF_NAME%
               - %STAFF_ID%
               - %UPLOADER_ID%
-              - %FLAG_ID%
+              - %DELETION_ID%
           dmail_title:
             type: string
             description: |
@@ -47,7 +47,7 @@ requestBody:
                 - %STAFF_NAME%
                 - %STAFF_ID%
                 - %UPLOADER_ID%
-                - %FLAG_ID%
+                - %DELETION_ID%
           commit:
             type: string
             description: If not set, nothing will happen.
@@ -79,4 +79,14 @@ responses:
   404:
     "$ref": "../../../../components/responses/notFound.yaml"
   422:
-    "$ref": "../../../../components/responses/expectedError.yaml"
+    description: The deletion failed
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+          - reason
+          properties:
+            reason:
+              type: string
+              example: "Post could not be deleted, please try again"
