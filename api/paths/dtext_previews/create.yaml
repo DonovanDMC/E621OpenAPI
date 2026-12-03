@@ -18,6 +18,9 @@ requestBody:
             maxLength: 250000
           allow_color:
             type: boolean
+          wiki_includes:
+            type: boolean
+            description: Render like a wiki page, expanding `[include=title]` lines. Color is always allowed, and `allow_color` is ignored.
 responses:
   200:
     description: Success

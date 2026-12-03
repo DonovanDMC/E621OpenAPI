@@ -63,6 +63,7 @@ DText is e621's text formatting language, a mix of Textile, BBCode, MediaWiki, a
 | `* Item` | A list item. Use `**` for nested items. |
 | `[section]Text[/section]` | A collapsed section. Use `[section=Title]` for a title, and `[section,expanded=Title]` to expand it by default. |
 | `[#anchor]` | An anchor to link to. Letters, numbers, and underscores only. |
+| `[include=title]` | Wiki pages only. On its own line, shows the body of another wiki page. Up to 5 per page, and includes inside an included page show as links. The `body` in the API keeps the raw line. |
 
 Tables can be written like HTML:
 
