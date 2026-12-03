@@ -2,6 +2,9 @@ summary: List Rising Search Trends
 operationId: search_trends#rising
 tags:
   - Search Trends
+description: |
+  Tags searched notably more than usual in the last 24 hours, compared to the 24 hours before and the daily average over the previous 7 days.<br>
+  Ranked by how much they rose, not by search count. Searches from the rising list itself (`ref=rising`) aren't counted.
 responses:
   200:
     description: Success
