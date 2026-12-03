@@ -16,6 +16,7 @@ requestBody:
         properties:
           email_blacklist[domain]:
             type: string
+            description: A valid domain, or a bare TLD. Also blocks its subdomains, and emails whose domain's MX records match.
           email_blacklist[reason]:
             type: string
 responses:
