@@ -1274,9 +1274,6 @@ paths:
     get:
       $ref: "./paths/wiki_page_versions/show.yaml"
 
-  /staff/users/alt_list.json:
-    get:
-      $ref: "./paths/staff/users/alt_list.yaml"
   /staff/users/{id}.json:
     patch:
       $ref: "./paths/staff/users/update.yaml"
