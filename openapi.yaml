@@ -14,10 +14,10 @@ info:
   contact:
     name: Donovan_DMC
     url: 'https://e621.net/forum_topics/46279'
-  version: d677a53
-  x-e621ng-commit: f11125f4903abb684bfe625501a236b5d1f15f80
+  version: d2eb3ae
+  x-e621ng-commit: 14abb146c87976168550e474ce58fc4edf8201fb
   x-e621ng-master-behind-by: 0
-  x-e621ng-master-compare-url: https://github.com/e621ng/e621ng/compare/f11125f4903abb684bfe625501a236b5d1f15f80...master
+  x-e621ng-master-compare-url: https://github.com/e621ng/e621ng/compare/14abb146c87976168550e474ce58fc4edf8201fb...master
   x-mcp-server: 'https://mcp.e621.wiki'
 servers:
   - url: 'https://e621.net'
@@ -128,7 +128,7 @@ components:
     AppealType:
       type: string
       enum:
-        - flag
+        - post_deletion
     DBExportName:
       type: string
       enum:
@@ -1599,7 +1599,6 @@ components:
             - pool_version_count
             - forum_post_count
             - comment_count
-            - flag_count
             - favorite_count
             - positive_feedback_count
             - neutral_feedback_count
@@ -1620,8 +1619,11 @@ components:
               type: integer
             flag_count:
               type: integer
+              description: Only visible to yourself and Staff+.
             favorite_count:
               type: integer
+              nullable: true
+              description: '`null` if the user has privacy mode enabled or is restricted, unless it''s you or you''re Moderator+.'
             positive_feedback_count:
               type: integer
             neutral_feedback_count:
@@ -4503,6 +4505,43 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ThumbnailPost'
+    PostDeletion:
+      type: object
+      required:
+        - id
+        - post_id
+        - deleter_id
+        - undeleter_id
+        - reason
+        - is_undeleted
+        - source_post_flag_id
+        - created_at
+        - undeleted_at
+      properties:
+        id:
+          type: integer
+        post_id:
+          type: integer
+        deleter_id:
+          type: integer
+        undeleter_id:
+          type: integer
+          nullable: true
+        reason:
+          type: string
+        is_undeleted:
+          type: boolean
+        source_post_flag_id:
+          type: integer
+          nullable: true
+          description: 'The deletion flag this was copied from, for deletions made before post deletions existed.'
+        created_at:
+          type: string
+          format: date-time
+        undeleted_at:
+          type: string
+          format: date-time
+          nullable: true
     PostDisapproval:
       type: object
       required:
@@ -4685,7 +4724,6 @@ components:
         - is_resolved
         - updated_at
         - is_deletion
-        - type
       properties:
         id:
           type: integer
@@ -4707,11 +4745,7 @@ components:
           format: date-time
         is_deletion:
           type: boolean
-        type:
-          type: string
-          enum:
-            - flag
-            - deletion
+          description: Always false. Deletions are post deletions now.
         note:
           type: string
           description: Only visible to creator and Janitor+
@@ -9502,6 +9536,9 @@ paths:
                   maxLength: 250000
                 allow_color:
                   type: boolean
+                wiki_includes:
+                  type: boolean
+                  description: 'Render like a wiki page, expanding `[include=title]` lines. Color is always allowed, and `allow_color` is ignored.'
       responses:
         '200':
           description: Success
@@ -9664,6 +9701,7 @@ paths:
               properties:
                 'email_blacklist[domain]':
                   type: string
+                  description: 'A valid domain, or a bare TLD. Also blocks its subdomains, and emails whose domain''s MX records match.'
                 'email_blacklist[reason]':
                   type: string
       responses:
@@ -11305,8 +11343,11 @@ paths:
               - id_asc
               - id_desc
               - name
+              - name_desc
               - created_at
+              - updated_at_asc
               - post_count
+              - post_count_asc
         - in: query
           name: 'search[name_matches]'
           schema:
@@ -12632,6 +12673,88 @@ paths:
                         type: array
                         items:
                           $ref: '#/components/schemas/PostEvent'
+  /post_deletions.json:
+    get:
+      summary: Post Deletions Index
+      operationId: post_deletions#index
+      tags:
+        - Post Deletions
+      description: 'Only lists deletions that haven''t been undone, unless `search[is_undeleted]`, `search[undeleted_at]`, `search[id]` or `search[post_id]` is given.'
+      parameters:
+        - $ref: '#/components/parameters/limitQuery'
+        - $ref: '#/components/parameters/pageQuery'
+        - $ref: '#/components/parameters/idQuery'
+        - $ref: '#/components/parameters/ipAddrQuery'
+        - $ref: '#/components/parameters/orderQuery'
+        - in: query
+          name: 'search[reason_matches]'
+          schema:
+            type: string
+        - in: query
+          name: 'search[deleter_id]'
+          schema:
+            type: integer
+        - in: query
+          name: 'search[deleter_name]'
+          schema:
+            type: string
+        - in: query
+          name: 'search[uploader_id]'
+          schema:
+            type: integer
+        - in: query
+          name: 'search[uploader_name]'
+          schema:
+            type: string
+        - in: query
+          name: 'search[post_id]'
+          description: Comma separated list of post ids.
+          schema:
+            type: string
+        - in: query
+          name: 'search[post_tags_match]'
+          description: 'Only usable by Member+. See [Search Syntax](https://e621.wiki/searching/).'
+          schema:
+            type: string
+        - in: query
+          name: 'search[is_undeleted]'
+          description: '`any` includes both.'
+          schema:
+            type: string
+            enum:
+              - 'true'
+              - 'false'
+              - any
+        - in: query
+          name: 'search[undeleted_at]'
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PostDeletion'
+  '/post_deletions/{id}.json':
+    get:
+      summary: Get Post Deletion
+      operationId: post_deletions#show
+      tags:
+        - Post Deletions
+      parameters:
+        - $ref: '#/components/parameters/idPath'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PostDeletion'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /post_flags.json:
     get:
       summary: Post Flags Index
@@ -12663,10 +12786,6 @@ paths:
         - in: query
           name: 'search[post_tags_match]'
           description: 'Only usable by Member+. See [Search Syntax](https://e621.wiki/searching/).'
-          schema:
-            type: string
-        - in: query
-          name: 'search[type]'
           schema:
             type: string
         - in: query
@@ -14338,6 +14457,9 @@ paths:
       operationId: search_trends#rising
       tags:
         - Search Trends
+      description: |
+        Tags searched notably more than usual in the last 24 hours, compared to the 24 hours before and the daily average over the previous 7 days.<br>
+        Ranked by how much they rose, not by search count. Searches from the rising list itself (`ref=rising`) aren't counted.
       responses:
         '200':
           description: Success
@@ -16164,7 +16286,7 @@ paths:
                 items:
                   oneOf:
                     - $ref: '#/components/schemas/User'
-                    - $ref: '#/components/schemas/FullCurrentUser'
+                    - $ref: '#/components/schemas/CurrentUser'
   /users/me.json:
     get:
       summary: Get Current User
@@ -17051,45 +17173,6 @@ paths:
                 $ref: '#/components/schemas/WikiPageVersion'
         '404':
           $ref: '#/components/responses/NotFound'
-  /staff/users/alt_list.json:
-    get:
-      summary: Get Alt List
-      operationId: staff/users#alt_list
-      tags:
-        - Staff Users
-      security:
-        - basicAuth: []
-      description: You must be Admin+.
-      parameters:
-        - name: page
-          in: query
-          description: The page number of results to get. Between 1 and 9999.
-          schema:
-            type: integer
-            minimum: 1
-            maximum: 9999
-      responses:
-        '200':
-          description: Success
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  oneOf:
-                    - type: integer
-                      description: ID of concerned user.
-                    - type: array
-                      items:
-                        type: integer
-                        description: ID of suspected alt.
-                example:
-                  - - - 1
-                      - - 2
-                        - 3
-                    - - 4
-                      - - 5
-                        - 6
   '/staff/users/{id}.json':
     patch:
       summary: Admin Edit User
@@ -17428,7 +17511,7 @@ paths:
                     - %STAFF_NAME%
                     - %STAFF_ID%
                     - %UPLOADER_ID%
-                    - %FLAG_ID%
+                    - %DELETION_ID%
                 dmail_title:
                   type: string
                   description: |
@@ -17439,7 +17522,7 @@ paths:
                       - %STAFF_NAME%
                       - %STAFF_ID%
                       - %UPLOADER_ID%
-                      - %FLAG_ID%
+                      - %DELETION_ID%
                 commit:
                   type: string
                   description: 'If not set, nothing will happen.'
@@ -17471,7 +17554,17 @@ paths:
                     type: string
                     example: 'Post #123 is already deleted'
         '422':
-          $ref: '#/components/responses/ExpectedError'
+          description: The deletion failed
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - reason
+                properties:
+                  reason:
+                    type: string
+                    example: 'Post could not be deleted, please try again'
   '/staff/post/posts/{id}/undelete.json':
     post:
       summary: Undelete Post
