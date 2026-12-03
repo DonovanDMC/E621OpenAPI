@@ -14,8 +14,11 @@ parameters:
         - id_asc
         - id_desc
         - name
+        - name_desc
         - created_at
+        - updated_at_asc
         - post_count
+        - post_count_asc
   - in: query
     name: search[name_matches]
     schema:
