@@ -23,7 +23,7 @@ module E621OpenAPI
       delete: Net::HTTP::Delete
     }.freeze
 
-    attr_reader :base_url, :user_agent
+    attr_reader :base_url, :user_agent, :username
 
     # +user_agent+ is required by e621, see https://e621.wiki/#section/User-Agent.
     # +username+ and +api_key+ are optional, see https://e621.wiki/authentication/.
@@ -38,6 +38,22 @@ module E621OpenAPI
       @open_timeout = open_timeout
       @read_timeout = read_timeout
     end
+
+    # Sets the username and API key used for every request after this.
+    def set_credentials(username, api_key)
+      @username = username
+      @api_key = api_key
+      self
+    end
+
+    # Makes requests anonymous again.
+    def clear_credentials
+      @username = nil
+      @api_key = nil
+      self
+    end
+
+    def credentials? = !@username.nil? && !@api_key.nil?
 
     def inspect = "#<#{self.class} base_url=#{@base_url} username=#{@username.inspect}>"
 

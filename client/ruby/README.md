@@ -22,6 +22,8 @@ posts = client.posts_index(tags: "fox", limit: 10)
 client.uploads_create(upload: { file: File.open("fox.png", "rb"), tag_string: "fox", rating: "s" })
 ```
 
+Credentials can also be changed later with `client.set_credentials("username", "api_key")`, and removed with `client.clear_credentials`.
+
 There's a method for each operation, named after its operationId (`posts#index` is `posts_index`). Path parameters are positional, and everything else is a keyword argument. Bracketed parameters are nested hashes, so `search[name_matches]` is `search: { name_matches: "..." }`, and arrays like `pool[post_ids][]` take an `Array`. Pass `base_url: "https://e926.net"` to use e926.
 
 Responses are returned as hashes with symbol keys. Empty responses and redirects return `nil`, and anything else that isn't a 2xx raises `E621OpenAPI::Error`, which has the `status`, the parsed `body`, and the `request` and `response`.

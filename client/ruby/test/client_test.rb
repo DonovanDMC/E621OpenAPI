@@ -32,6 +32,22 @@ class ClientTest < Minitest::Test
     client.posts_show(1)
   end
 
+  def test_set_credentials
+    stub_request(:get, "https://e621.net/posts/1.json").with(basic_auth: %w[user key]).to_return(json({ id: 1 }))
+    @client.set_credentials("user", "key").posts_show(1)
+    assert @client.credentials?
+    assert_equal "user", @client.username
+    refute_includes @client.inspect, "key"
+  end
+
+  def test_clear_credentials
+    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, username: "user", api_key: "key")
+    stub_request(:get, "https://e621.net/posts/1.json").to_return(json({ id: 1 }))
+    client.clear_credentials.posts_show(1)
+    assert_requested(:get, "https://e621.net/posts/1.json") { _1.headers["Authorization"].nil? }
+    refute client.credentials?
+  end
+
   def test_auth_needs_both
     assert_raises(ArgumentError) { E621OpenAPI::Client.new(user_agent: USER_AGENT, username: "user") }
   end
