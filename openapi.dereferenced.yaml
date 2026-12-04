@@ -14,7 +14,7 @@ info:
   contact:
     name: Donovan_DMC
     url: 'https://e621.net/forum_topics/46279'
-  version: 561aba1
+  version: c9f0df2
   x-e621ng-commit: 14abb146c87976168550e474ce58fc4edf8201fb
   x-e621ng-master-behind-by: 0
   x-e621ng-master-compare-url: https://github.com/e621ng/e621ng/compare/14abb146c87976168550e474ce58fc4edf8201fb...master
