@@ -14,7 +14,7 @@ info:
   contact:
     name: Donovan_DMC
     url: 'https://e621.net/forum_topics/46279'
-  version: f4e96ae
+  version: 0fa47dc
   x-e621ng-commit: 14abb146c87976168550e474ce58fc4edf8201fb
   x-e621ng-master-behind-by: 0
   x-e621ng-master-compare-url: https://github.com/e621ng/e621ng/compare/14abb146c87976168550e474ce58fc4edf8201fb...master
@@ -11577,26 +11577,13 @@ paths:
     get:
       summary: Get Recent Pools
       operationId: pool_elements#recent
+      description: |
+        The last 5 pools posts were added to with [`POST /pool_element.json`](#/Pools), oldest first.
+        These are kept in the session cookie, so this is always empty unless the `_danbooru_session` cookie from those requests is sent back.
       tags:
         - Pools
       security:
         - basicAuth: []
-      requestBody:
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              required:
-                - post_id
-              properties:
-                pool_id:
-                  type: integer
-                  description: Mutually exclusive with pool_name.
-                pool_name:
-                  type: string
-                  description: Mutually exclusive with pool_id. The value is not normalized.
-                post_id:
-                  type: integer
       responses:
         '200':
           description: Success
@@ -11611,7 +11598,7 @@ paths:
                     - name
                   properties:
                     id:
-                      type: string
+                      type: integer
                     name:
                       type: string
   /pool_versions.json:
