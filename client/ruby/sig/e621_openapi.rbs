@@ -1,0 +1,66 @@
+module E621OpenAPI
+  VERSION: String
+  SPEC_COMMIT: String
+  SPEC_URL: String
+  DEREFERENCED_SPEC_URL: String
+
+  def self.fetch_spec: (?dereferenced: bool) -> String
+
+  type body_type = "application/x-www-form-urlencoded" | "multipart/form-data" | "application/json"
+
+  type http_method = :get | :post | :put | :patch | :delete
+
+  module Operations
+    private
+
+    def request: (http_method method, String path, ?query: Hash[Symbol, untyped]?, ?body: Hash[Symbol, untyped]?, ?body_type: body_type?) -> untyped
+    def escape: (Integer | String value) -> String
+  end
+
+  class Error < StandardError
+    attr_reader request: Net::HTTPRequest
+    attr_reader response: Net::HTTPResponse
+    attr_reader status: Integer
+    attr_reader body: untyped
+
+    def initialize: (Net::HTTPRequest request, Net::HTTPResponse response, untyped body) -> void
+
+    private
+
+    def message_from: (untyped body) -> String?
+  end
+
+  class Client
+    include Operations
+
+    DEFAULT_BASE_URL: String
+    REQUESTS: Hash[http_method, singleton(Net::HTTPRequest)]
+
+    attr_reader base_url: URI::Generic
+    attr_reader user_agent: String
+
+    def initialize: (user_agent: String, ?username: String?, ?api_key: String?, ?base_url: String, ?open_timeout: Numeric, ?read_timeout: Numeric) -> void
+
+    def inspect: () -> String
+
+    private
+
+    @host: String
+    @username: String?
+    @api_key: String?
+    @open_timeout: Numeric
+    @read_timeout: Numeric
+
+    def request: (http_method method, String path, ?query: Hash[Symbol, untyped]?, ?body: Hash[Symbol, untyped]?, ?body_type: body_type?) -> untyped
+    def encode_body: (Net::HTTPRequest req, Hash[Symbol, untyped]? body, body_type body_type) -> void
+    def handle: (Net::HTTPRequest req, Net::HTTPResponse response) -> untyped
+    def multipart: (Array[[String, untyped]] pairs, String boundary) -> String
+    def parse: (Net::HTTPResponse response) -> untyped
+    def flatten: (Hash[Symbol | String, untyped]? params, ?String? prefix, ?Array[[String, untyped]] pairs) -> Array[[String, untyped]]
+    def param_value: (untyped value) -> untyped
+    def compact: (untyped value) -> untyped
+    def file?: (untyped value) -> bool
+    def filename: (untyped io) -> String
+    def escape: (Integer | String value) -> String
+  end
+end

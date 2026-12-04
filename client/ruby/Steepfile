@@ -1,0 +1,13 @@
+# frozen_string_literal: true
+
+target :lib do
+  signature "sig"
+  check "lib"
+  library "json", "net-http", "securerandom", "uri"
+end
+
+target :test do
+  signature "sig"
+  check "test/typecheck"
+  library "json", "net-http", "securerandom", "uri"
+end

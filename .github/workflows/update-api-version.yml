@@ -68,3 +68,9 @@ jobs:
               run: gh workflow run publish-client.yml --ref "$GITHUB_REF_NAME"
               env:
                   GH_TOKEN: ${{ github.token }}
+            # e621_openapi on RubyGems is generated from openapi.yaml
+            - name: Trigger Ruby Client Publish
+              shell: bash
+              run: gh workflow run publish-ruby-client.yml --ref "$GITHUB_REF_NAME"
+              env:
+                  GH_TOKEN: ${{ github.token }}

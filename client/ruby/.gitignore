@@ -1,0 +1,6 @@
+/Gemfile.lock
+/pkg/
+/lib/e621_openapi/operations.rb
+/lib/e621_openapi/enums.rb
+/lib/e621_openapi/spec_commit.rb
+/sig/e621_openapi/

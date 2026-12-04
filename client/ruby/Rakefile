@@ -1,0 +1,34 @@
+# frozen_string_literal: true
+
+require "minitest/test_task"
+
+desc "Generate the operations and types from the spec"
+task :generate do
+  ruby "scripts/generate.rb"
+end
+
+desc "Validate the signatures and type check the library"
+task :typecheck do
+  sh "rbs", "-I", "sig", "-r", "json", "-r", "net-http", "-r", "securerandom", "-r", "uri", "validate"
+  sh "steep", "check"
+end
+
+Minitest::TestTask.create
+
+task default: %i[generate typecheck test]
+
+# The readme is restored from git after publishing, so the markers can be replaced.
+desc "Write the spec commit into the readme"
+task :stamp_readme do
+  # the hash would point at a different spec than the one that was generated
+  abort "openapi.yaml has uncommitted changes, commit them before publishing" unless `git status --porcelain -- ../../openapi.yaml`.empty?
+
+  sha = `git rev-parse HEAD`.strip
+  readme = File.read("README.md")
+  pattern = %r{<!-- spec-commit -->.*?<!-- /spec-commit -->}m
+  abort "Could not find the spec-commit markers in README.md" unless readme.match?(pattern)
+
+  line = "Generated from spec commit [`#{sha[0, 7]}`](https://github.com/DonovanDMC/E621OpenAPI/blob/#{sha}/openapi.yaml)."
+  File.write("README.md", readme.sub(pattern, line))
+  puts "Stamped README.md with #{sha}"
+end
