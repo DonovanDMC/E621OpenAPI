@@ -26,23 +26,34 @@ module E621OpenAPI
     attr_reader :base_url, :user_agent, :username
 
     # +user_agent+ is required by e621, see https://e621.wiki/#section/User-Agent.
-    # +username+ and +api_key+ are optional, see https://e621.wiki/authentication/.
-    def initialize(user_agent:, username: nil, api_key: nil, base_url: DEFAULT_BASE_URL, open_timeout: 10, read_timeout: 30)
+    # +username+ and +api_key+, or an OAuth +bearer_token+, are optional, see https://e621.wiki/authentication/.
+    def initialize(user_agent:, username: nil, api_key: nil, bearer_token: nil, base_url: DEFAULT_BASE_URL, open_timeout: 10, read_timeout: 30)
       raise ArgumentError, "username and api_key must be given together" if username.nil? != api_key.nil?
+      raise ArgumentError, "use either username and api_key, or bearer_token" if username && bearer_token
 
       @user_agent = user_agent
       @username = username
       @api_key = api_key
+      @bearer_token = bearer_token
       @base_url = URI(base_url)
       @host = @base_url.host or raise ArgumentError, "base_url must have a host"
       @open_timeout = open_timeout
       @read_timeout = read_timeout
     end
 
-    # Sets the username and API key used for every request after this.
+    # Sets the username and API key used for every request after this, replacing any bearer token.
     def set_credentials(username, api_key)
+      clear_credentials
       @username = username
       @api_key = api_key
+      self
+    end
+
+    # Sets the OAuth access token used for every request after this, replacing any username and API key.
+    # API requests need the +full+ scope.
+    def set_bearer_token(token)
+      clear_credentials
+      @bearer_token = token
       self
     end
 
@@ -50,10 +61,11 @@ module E621OpenAPI
     def clear_credentials
       @username = nil
       @api_key = nil
+      @bearer_token = nil
       self
     end
 
-    def credentials? = !@username.nil? && !@api_key.nil?
+    def credentials? = !(@username.nil? || @api_key.nil?) || !@bearer_token.nil?
 
     def inspect = "#<#{self.class} base_url=#{@base_url} username=#{@username.inspect}>"
 
@@ -68,8 +80,12 @@ module E621OpenAPI
       req = REQUESTS.fetch(method).new(uri)
       req["User-Agent"] = @user_agent
       req["Accept"] = "application/json"
-      username, api_key = @username, @api_key
-      req.basic_auth(username, api_key) if username && api_key
+      username, api_key, bearer_token = @username, @api_key, @bearer_token
+      if bearer_token
+        req["Authorization"] = "Bearer #{bearer_token}"
+      elsif username && api_key
+        req.basic_auth(username, api_key)
+      end
       encode_body(req, body, body_type) if body_type
 
       response = Net::HTTP.start(@host, uri.port, use_ssl: uri.scheme == "https", open_timeout: @open_timeout, read_timeout: @read_timeout) do |http|

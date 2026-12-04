@@ -40,9 +40,10 @@ module E621OpenAPI
     attr_reader user_agent: String
     attr_reader username: String?
 
-    def initialize: (user_agent: String, ?username: String?, ?api_key: String?, ?base_url: String, ?open_timeout: Numeric, ?read_timeout: Numeric) -> void
+    def initialize: (user_agent: String, ?username: String?, ?api_key: String?, ?bearer_token: String?, ?base_url: String, ?open_timeout: Numeric, ?read_timeout: Numeric) -> void
 
     def set_credentials: (String username, String api_key) -> self
+    def set_bearer_token: (String token) -> self
     def clear_credentials: () -> self
     def credentials?: () -> bool
     def inspect: () -> String
@@ -52,6 +53,7 @@ module E621OpenAPI
     @host: String
     @username: String?
     @api_key: String?
+    @bearer_token: String?
     @open_timeout: Numeric
     @read_timeout: Numeric
 

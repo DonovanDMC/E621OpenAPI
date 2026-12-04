@@ -41,11 +41,35 @@ class ClientTest < Minitest::Test
   end
 
   def test_clear_credentials
-    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, username: "user", api_key: "key")
+    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, bearer_token: "token")
     stub_request(:get, "https://e621.net/posts/1.json").to_return(json({ id: 1 }))
     client.clear_credentials.posts_show(1)
     assert_requested(:get, "https://e621.net/posts/1.json") { _1.headers["Authorization"].nil? }
     refute client.credentials?
+  end
+
+  def test_bearer_token
+    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, bearer_token: "token")
+    stub_request(:get, "https://e621.net/posts/1.json").with(headers: { "Authorization" => "Bearer token" }).to_return(json({ id: 1 }))
+    client.posts_show(1)
+    assert client.credentials?
+  end
+
+  def test_set_bearer_token_replaces_credentials
+    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, username: "user", api_key: "key")
+    stub_request(:get, "https://e621.net/posts/1.json").with(headers: { "Authorization" => "Bearer token" }).to_return(json({ id: 1 }))
+    client.set_bearer_token("token").posts_show(1)
+    assert_nil client.username
+  end
+
+  def test_set_credentials_replaces_bearer_token
+    client = E621OpenAPI::Client.new(user_agent: USER_AGENT, bearer_token: "token")
+    stub_request(:get, "https://e621.net/posts/1.json").with(basic_auth: %w[user key]).to_return(json({ id: 1 }))
+    client.set_credentials("user", "key").posts_show(1)
+  end
+
+  def test_auth_is_one_or_the_other
+    assert_raises(ArgumentError) { E621OpenAPI::Client.new(user_agent: USER_AGENT, username: "user", api_key: "key", bearer_token: "token") }
   end
 
   def test_auth_needs_both

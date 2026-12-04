@@ -16,13 +16,15 @@ client = E621OpenAPI::Client.new(
   # optional, see https://e621.wiki/authentication/
   username: "username",
   api_key: "api_key"
+  # or an OAuth access token with the full scope
+  # bearer_token: "token"
 )
 
 posts = client.posts_index(tags: "fox", limit: 10)
 client.uploads_create(upload: { file: File.open("fox.png", "rb"), tag_string: "fox", rating: "s" })
 ```
 
-Credentials can also be changed later with `client.set_credentials("username", "api_key")`, and removed with `client.clear_credentials`.
+Credentials can also be changed later with `client.set_credentials("username", "api_key")` or `client.set_bearer_token("token")`, which replace each other, and removed with `client.clear_credentials`.
 
 There's a method for each operation, named after its operationId (`posts#index` is `posts_index`). Path parameters are positional, and everything else is a keyword argument. Bracketed parameters are nested hashes, so `search[name_matches]` is `search: { name_matches: "..." }`, and arrays like `pool[post_ids][]` take an `Array`. Pass `base_url: "https://e926.net"` to use e926.
 
