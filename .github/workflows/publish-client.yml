@@ -13,7 +13,7 @@ jobs:
     name: Publish
     defaults:
       run:
-        working-directory: client
+        working-directory: client/typescript
     steps:
       - uses: actions/checkout@v4
         with:

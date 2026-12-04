@@ -7,7 +7,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 
 // the hash would point at a different spec than the one that was generated
-if (git("status", "--porcelain", "--", "../openapi.yaml")) {
+if (git("status", "--porcelain", "--", "../../openapi.yaml")) {
     console.error("openapi.yaml has uncommitted changes, commit them before publishing");
     process.exit(1);
 }

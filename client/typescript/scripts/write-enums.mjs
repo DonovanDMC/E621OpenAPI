@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { load } from "js-yaml";
 
-const spec = load(readFileSync("../openapi.yaml", "utf8"));
+const spec = load(readFileSync("../../openapi.yaml", "utf8"));
 
 const toKey = name => name.replace(/([a-z\d])([A-Z])/g, "$1_$2").replace(/[^A-Za-z\d]+/g, "_").toUpperCase();
 const toValue = value => typeof value === "string" ? `'${value.replaceAll("\\", "\\\\").replaceAll("'", "\\'")}'` : String(value);
