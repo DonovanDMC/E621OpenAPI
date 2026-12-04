@@ -36,8 +36,11 @@ jobs:
       - name: Build
         if: steps.version.outputs.published != 'true'
         run: bundle exec rake generate typecheck test stamp_readme
-      - uses: rubygems/configure-rubygems-credentials@v1.0.0
+      - uses: rubygems/configure-rubygems-credentials@v2.2.0
         if: steps.version.outputs.published != 'true'
+        with:
+          # only needed to create the gem through a pending trusted publisher
+          owner: ${{ vars.RUBYGEMS_OWNER_ID }}
       - name: Publish
         if: steps.version.outputs.published != 'true'
         run: |
