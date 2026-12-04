@@ -60,7 +60,7 @@ responses:
         schema:
           type: array
           items:
-            $ref: "../../components/schemas/models/APIKey.yml"
+            $ref: "../../components/schemas/models/Appeal.yml"
   403:
     $ref: "../../components/responses/accessDenied.yaml"
   404:
