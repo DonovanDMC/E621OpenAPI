@@ -1,0 +1,42 @@
+summary: Autocomplete Tags
+operationId: tags#autocomplete
+tags:
+  - Tags
+description: |
+  Served by [autocompleted](https://github.com/e621ng/autocompleted) rather than the main site, so it takes no authentication, has no pagination, and returns at most 10 tags.
+
+  Tags are matched by name prefix, or by the name of an active alias pointing at them. Tags with no posts are never returned. If nothing matches the prefix, it falls back to similar names instead.
+parameters:
+  - in: query
+    name: search[name_matches]
+    required: true
+    description: The start of the tag name. It's lowercased, and whitespace, `*` and `%` are removed; what's left must be 3-100 characters long.
+    schema:
+      type: string
+      minLength: 3
+      maxLength: 100
+    example: fox
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: array
+          maxItems: 10
+          items:
+            $ref: "../../components/schemas/models/TagAutocomplete.yml"
+  400:
+    description: The search is missing, or is too short or long once cleaned up.
+    content:
+      application/json:
+        schema:
+          type: object
+          properties:
+            error:
+              type: string
+              example: bad request
+      text/plain:
+        schema:
+          type: string
+          example: "Query deserialize error: missing field `search[name_matches]`"

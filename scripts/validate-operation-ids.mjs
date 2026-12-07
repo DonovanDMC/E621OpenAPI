@@ -60,6 +60,12 @@ const PATH_EXCEPTIONS = new Map([
 ]);
 const ROUTE_EXCEPTIONS = new Map([["iqdb_queries#show_post", "iqdb_queries#show"]]);
 
+// Operations that nginx sends to a separate service instead of Rails, so
+// they have no route in e621ng to match against.
+//
+// tags#autocomplete is e621ng/autocompleted, see docker/default.conf.template.
+const NON_RAILS_OPERATIONS = new Set(["tags#autocomplete"]);
+
 function run(cmd, args, options = {}) {
   return execFileSync(cmd, args, { stdio: ["ignore", "pipe", "inherit"], encoding: "utf8", ...options });
 }
@@ -408,6 +414,13 @@ function main() {
     }
     if (action !== expectedAction) {
       shapeMismatches.push(`${rel}: operationId action '${action}' does not match file name '${path.basename(rel, ".yaml")}'`);
+    }
+
+    if (NON_RAILS_OPERATIONS.has(operationId)) {
+      if (!docMethodsByFile.get(rel)?.size) {
+        methodMismatches.push(`${rel}: is not $ref'd from any HTTP method in api/api.yaml`);
+      }
+      continue;
     }
 
     const routeKey = ROUTE_EXCEPTIONS.get(operationId) ?? operationId;

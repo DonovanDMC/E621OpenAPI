@@ -1,0 +1,20 @@
+type: object
+required:
+  - id
+  - name
+  - post_count
+  - category
+  - antecedent_name
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+  post_count:
+    type: integer
+  category:
+    $ref: "../enums/TagCategory.yml"
+  antecedent_name:
+    type: string
+    nullable: true
+    description: The alias name that matched the search, if the tag was found through an alias rather than its own name.

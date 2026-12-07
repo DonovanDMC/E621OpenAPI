@@ -315,6 +315,8 @@ components:
       $ref: "./components/schemas/models/Tag.yml"
     TagAlias:
       $ref: "./components/schemas/models/TagAlias.yml"
+    TagAutocomplete:
+      $ref: "./components/schemas/models/TagAutocomplete.yml"
     TagCorrection:
       $ref: "./components/schemas/models/TagCorrection.yml"
     TagImplication:
@@ -995,6 +997,9 @@ paths:
       $ref: "./paths/tag_corrections/show.yaml"
     post:
       $ref: "./paths/tag_corrections/create.yaml"
+  /tags/autocomplete.json:
+    get:
+      $ref: "./paths/tags/autocomplete.yaml"
   /tags/preview.json:
     post:
       $ref: "./paths/tags/preview.yaml"
