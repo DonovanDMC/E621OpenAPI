@@ -14,9 +14,9 @@ info:
   contact:
     name: Donovan_DMC
     url: 'https://e621.net/forum_topics/46279'
-  version: 0fa47dc
+  version: 592504d
   x-e621ng-commit: 14abb146c87976168550e474ce58fc4edf8201fb
-  x-e621ng-master-behind-by: 0
+  x-e621ng-master-behind-by: 8
   x-e621ng-master-compare-url: https://github.com/e621ng/e621ng/compare/14abb146c87976168550e474ce58fc4edf8201fb...master
   x-mcp-server: 'https://mcp.e621.wiki'
 servers:
@@ -8542,6 +8542,47 @@ components:
         approver_id:
           type: integer
           nullable: true
+    TagAutocomplete:
+      type: object
+      required:
+        - id
+        - name
+        - post_count
+        - category
+        - antecedent_name
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        post_count:
+          type: integer
+        category:
+          type: integer
+          enum:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 5
+            - 6
+            - 7
+            - 8
+          x-enum-varnames:
+            - general
+            - artist
+            - contributor
+            - copyright
+            - character
+            - species
+            - invalid
+            - meta
+            - lore
+        antecedent_name:
+          type: string
+          nullable: true
+          description: 'The alias name that matched the search, if the tag was found through an alias rather than its own name.'
     TagCorrection:
       type: object
       required:
@@ -51932,6 +51973,89 @@ paths:
                     type: string
                     enum:
                       - not found
+  /tags/autocomplete.json:
+    get:
+      summary: Autocomplete Tags
+      operationId: tags#autocomplete
+      tags:
+        - Tags
+      description: |
+        Served by [autocompleted](https://github.com/e621ng/autocompleted) rather than the main site, so it takes no authentication, has no pagination, and returns at most 10 tags.
+
+        Tags are matched by name prefix, or by the name of an active alias pointing at them. Tags with no posts are never returned. If nothing matches the prefix, it falls back to similar names instead.
+      parameters:
+        - in: query
+          name: 'search[name_matches]'
+          required: true
+          description: 'The start of the tag name. It''s lowercased, and whitespace, `*` and `%` are removed; what''s left must be 3-100 characters long.'
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 100
+          example: fox
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                maxItems: 10
+                items:
+                  type: object
+                  required:
+                    - id
+                    - name
+                    - post_count
+                    - category
+                    - antecedent_name
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    post_count:
+                      type: integer
+                    category:
+                      type: integer
+                      enum:
+                        - 0
+                        - 1
+                        - 2
+                        - 3
+                        - 4
+                        - 5
+                        - 6
+                        - 7
+                        - 8
+                      x-enum-varnames:
+                        - general
+                        - artist
+                        - contributor
+                        - copyright
+                        - character
+                        - species
+                        - invalid
+                        - meta
+                        - lore
+                    antecedent_name:
+                      type: string
+                      nullable: true
+                      description: 'The alias name that matched the search, if the tag was found through an alias rather than its own name.'
+        '400':
+          description: 'The search is missing, or is too short or long once cleaned up.'
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                    example: bad request
+            text/plain:
+              schema:
+                type: string
+                example: 'Query deserialize error: missing field `search[name_matches]`'
   /tags/preview.json:
     post:
       summary: Preview Tags
