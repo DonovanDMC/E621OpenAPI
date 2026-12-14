@@ -1,6 +1,6 @@
 # Search Syntax
 
-This is the syntax used by the `tags` parameter of [`GET /posts.json`](/#/Posts), and anywhere else that takes a post search (like `search[post_tags_match]`). It's adapted from e621's [cheatsheet](https://e621.net/wiki_pages/e621:cheatsheet), with a few API specific notes.
+This is everything you can put in the `tags` parameter of [`GET /posts.json`](/#/Posts). It also works anywhere else that takes a post search, like `search[post_tags_match]`. Most of it comes from e621's [cheatsheet](https://e621.net/wiki_pages/e621:cheatsheet), with some extra notes for the API.
 
 - [Basics](#basics)
 - [Sorting](#sorting)
@@ -23,16 +23,17 @@ This is the syntax used by the `tags` parameter of [`GET /posts.json`](/#/Posts)
 | `-african_*` | Posts with no tags starting with `african_`. |
 | `( ~cat ~tiger ) ( ~dog ~wolf )` | Posts with `cat` or `tiger`, and `dog` or `wolf`. |
 
-- A search can have up to 40 tags. Metatags count toward this limit.
-- Parentheses must be surrounded by spaces, so `( cat )` is a group but `(cat)` is a tag.
-- Groups can use the `-` and `~` prefixes, ex: `~( felid -leopard ) ~( leopard tiger )`.
-- Groups can be nested up to 10 levels deep.
-- Wildcards don't combine well with `~`. `~african_*` is searched as a literal tag, which won't match anything.
-- Any metatag value can be wrapped in double quotes, which is only useful for values with spaces, ex: `description:"hello there"`.
+You can use up to 40 tags in a search, and metatags count towards that.
+
+Parentheses need a space on both sides. `( cat )` is a group, but `(cat)` is a tag. You can put `-` or `~` before a group, like `~( felid -leopard ) ~( leopard tiger )`, and groups can be nested up to 10 levels deep.
+
+You can't use `~` with a wildcard. `~african_*` looks for a tag with that exact name, so you won't find anything.
+
+If the value of a metatag has spaces in it, wrap it in double quotes: `description:"hello there"`.
 
 ## Sorting
 
-Posts are sorted newest first by default, the same as `order:id_desc`. Almost all orders can be reversed by adding `_asc`, or by negating them, so `-order:score` is the same as `order:score_asc`.
+If you don't pick an order you'll get the newest posts first, which is the same as `order:id_desc`. You can reverse almost all of these by adding `_asc` to the end or `-` to the start, so `order:score_asc` and `-order:score` are the same.
 
 | Search | What it does |
 |---|---|
@@ -53,21 +54,21 @@ Posts are sorted newest first by default, the same as `order:id_desc`. Almost al
 | `order:landscape` | Wide and short first |
 | `order:portrait` | Tall and thin first |
 | `order:tagcount` | Most tags first |
-| `order:<category>_tags` | Most tags of a category first, ex: `order:species_tags` |
+| `order:<category>_tags` | Most tags of a category first, like `order:species_tags` |
 | `order:md5` | Highest MD5 first |
 | `order:deleted` | Most recently deleted first. Includes deleted posts. |
 | `order:flagged` | Most recently flagged first |
 | `order:hot` | The order used by the "Hot" page. Cannot be reversed. |
 | `order:random` | Random order. Cannot be reversed. |
-| `randseed:<number>` | Random order with a fixed seed, so the same seed gives the same results across pages. |
+| `randseed:<number>` | Random order, but always the same for the same seed. Use this if you need more than one page. |
 
-Shorthands: `created_at`, `updated_at`, `comm`, `comm_bumped`, `comm_count`, `size` (filesize), `ratio`/`aspect_ratio`, `rank` (hot), and `<short>tags` (ex: `spectags`) all work as order values.
+Some of these have other names that also work: `created_at`, `updated_at`, `comm`, `comm_bumped`, `comm_count`, `size` (filesize), `ratio`/`aspect_ratio`, `rank` (hot), and `<short>tags` (like `spectags`).
 
-The `limit:` metatag sets the number of posts per page (max 320), like the `limit` query parameter.
+You can also set the number of posts per page with `limit:`, up to 320. It does the same thing as the `limit` query parameter.
 
 ## User Metatags
 
-Users can be given by name, by id with `!` (ex: `user:!17633`), or as `me` for the logged in user.
+These take a username, an id with `!` before it (`user:!17633`), or `me` for yourself.
 
 | Search | What it does |
 |---|---|
@@ -84,13 +85,13 @@ Users can be given by name, by id with `!` (ex: `user:!17633`), or as `me` for t
 | `downvote:me` / `voteddown:me` / `downvoted:me` / `votedown:me` | Posts you downvoted |
 | `flagger:Bob` / `flaggedby:Bob` | Posts flagged by Bob. Staff only. |
 
-The vote metatags only search the logged in user's votes, whatever value is given. Moderators can search other users' votes.
+Unless you're a Moderator, the vote metatags will always use your own votes, no matter who you put.
 
 ## Post Metatags
 
 ### Counts
 
-All of these support [ranges](#range-syntax).
+You can use [ranges](#range-syntax) with all of these.
 
 | Search | What it does |
 |---|---|
@@ -112,18 +113,18 @@ All of these support [ranges](#range-syntax).
 
 ### File Types
 
-`type:` (or `filetype:`) takes one of `jpg`, `png`, `gif`, `webp`, `mp4`, `webm`, or `swf`.
+Use `type:` or `filetype:` with one of `jpg`, `png`, `gif`, `webp`, `mp4`, `webm`, or `swf`.
 
 ### Size and Duration
 
-All of these support [ranges](#range-syntax).
+[Ranges](#range-syntax) work here too.
 
 | Search | What it does |
 |---|---|
 | `width:100` | Posts 100 pixels wide |
 | `height:100` | Posts 100 pixels tall |
 | `mpixels:1` | Posts with 1 megapixel |
-| `ratio:4:3` | Posts with a 4:3 aspect ratio. Decimals work too, rounded to 2 digits, ex: `ratio:1.33`. |
+| `ratio:4:3` | Posts with a 4:3 aspect ratio. Decimals like `ratio:1.33` also work, and are rounded to 2 digits. |
 | `filesize:200KB` | Posts around 200 KB (within 5%). Accepts `KB`, `MB`, or bytes. |
 | `duration:>120` | Videos and animations longer than 120 seconds. Animated GIFs, PNGs and WebPs have a duration too. |
 
@@ -138,15 +139,15 @@ All of these support [ranges](#range-syntax).
 | `status:modqueue` | Pending or flagged posts |
 | `status:any` / `status:all` | All posts, including deleted ones |
 
-Only one `status:` metatag can be used per group, and it doesn't support the `~` prefix.
+You can only use `status:` once per group, and `~` doesn't work with it.
 
 ### Dates
 
-`date:` supports [ranges](#range-syntax).
+You can use [ranges](#range-syntax) with `date:`.
 
 | Search | What it does |
 |---|---|
-| `date:2012-04-27` | Posts uploaded on a day. Year-month-day is assumed, `april/27/2012` also works. |
+| `date:2012-04-27` | Posts uploaded on a day. This is year-month-day, but `april/27/2012` also works. |
 | `date:today` / `date:yesterday` | Posts uploaded today or yesterday |
 | `date:day` / `date:week` / `date:month` / `date:year` / `date:decade` | Posts uploaded in the last day, 7 days, 30 days, 365 days, or 10 years |
 | `date:5_days_ago` | Posts uploaded within the last 5 days. Also `weeks`, `months`, and `years`. |
@@ -155,7 +156,7 @@ Only one `status:` metatag can be used per group, and it doesn't support the `~`
 | `age:<2d` | Posts uploaded less than 2 days ago |
 | `age:1w..1mo` | Posts uploaded between 1 week and 1 month ago |
 
-`age:` takes a number and a unit: `s`, `mi`, `h`, `d`, `w`, `mo`, or `y` (the full words work too). Without a unit, days are assumed.
+The units for `age:` are `s`, `mi`, `h`, `d`, `w`, `mo`, and `y`, or you can write out the full word. If you leave it off, it's days.
 
 ### Text
 
@@ -187,7 +188,7 @@ Only one `status:` metatag can be used per group, and it doesn't support the `~`
 | `locked:note` / `notelocked:true` | Posts with their notes locked |
 | `locked:status` / `statuslocked:true` | Posts with their status locked |
 
-Use `-locked:<type>` or `<type>locked:false` for unlocked posts.
+For posts that aren't locked, use `-locked:<type>` or `<type>locked:false`.
 
 ### Other
 
@@ -217,18 +218,20 @@ Use `-locked:<type>` or `<type>locked:false` for unlocked posts.
 
 ## Saved Searches
 
-`search:<name or id>` matches the posts of one of the logged in user's [saved searches](/#/Saved%20Searches), as if its query was wrapped in a group. It supports the `-` and `~` prefixes.
+You can use one of your own [saved searches](/#/Saved%20Searches) inside of another search with `search:<name or id>`. It works like you had put the saved search in a group, so you can use `-` and `~` with it. A saved search that doesn't exist matches nothing.
 
-- `search:subscriptions` matches posts with any of your [subscribed tags](/#/Tag%20Subscriptions).
-- A search that can't be found matches nothing.
-- Saved search queries can't contain wildcard tags or other `search:` metatags.
+`search:subscriptions` is special, and finds posts with any of your [subscribed tags](/#/Tag%20Subscriptions).
+
+Saved searches can't have wildcards or another `search:` in them.
 
 ## Deleted Posts
 
-Deleted posts are hidden from results unless the search includes one of:
+You won't see deleted posts unless your search has one of these in it:
 
 - `status:deleted`, `status:active`, `status:any`, or `status:all`
-- `-status:` with one of those values, which still filters them explicitly
-- `deletedby:` or `delreason:`, with any value
-- `flagger:`, `flagreason:`, or `flagnote:`, with any value
+- `-status:` with any of those
+- `deletedby:` or `delreason:`
+- `flagger:`, `flagreason:`, or `flagnote:`
 - `order:deleted`
+
+This only turns off the default filter. Something like `status:active` still won't show you deleted posts, since that's what you asked for.

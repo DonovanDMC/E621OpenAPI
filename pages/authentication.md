@@ -1,26 +1,20 @@
 # Authentication
 
-Most read endpoints work without logging in. Anything that writes data, or reads data tied to your account, needs one of the methods below.
-
-- [User Agent](#user-agent)
-- [API Keys](#api-keys)
-- [OAuth](#oauth)
-- [CSRF Tokens](#csrf-tokens)
-- [Failures](#failures)
+You can read most things on e621 without logging in. You only need to authenticate if you want to change something, or get at data that belongs to your account.
 
 ## User Agent
 
-Every request needs a descriptive, non-empty `User-Agent` header, ideally including your e621 username so you can be contacted if your project causes problems, ex: `MyProject/1.0 (by username on e621)`.
+You have to send a `User-Agent` header with every request, logged in or not. Use the name of your project, and preferably your e621 username so there's a way to contact you if something goes wrong. For example, `MyProject/1.0 (by username on e621)`.
 
-- Don't impersonate a browser's user agent, that will get you blocked.
-- Default user agents from languages and libraries are usually blocked.
-- If you can't set headers (like in a browser), add a `_client` query parameter with your user agent instead.
+Don't copy a browser's user agent, you will get blocked for it. The default ones that languages and http libraries send are usually blocked too.
+
+If you can't set headers, like in a browser, put your user agent in the `_client` query parameter instead.
 
 ## API Keys
 
-API keys are created from your profile page (Account > My profile > Manage API Keys). Users can have up to 8 keys, 15 for Privileged+, and 30 for Staff+.
+You can create an API key from your profile, under Account > My profile > Manage API Keys. Members can have 8 keys, Privileged+ can have 15, and Staff+ can have 30.
 
-The preferred way to send a key is Basic auth in the `Authorization` header, with your username and the key:
+Keys are sent using Basic auth, with your e621 username as the username and the key as the password:
 
 ```
 Authorization: Basic base64(username:api_key)
@@ -35,32 +29,37 @@ fetch("https://e621.net/posts.json?limit=10", {
 });
 ```
 
-If you can't set headers, you can send `login` and `api_key` as query or body parameters instead:
+If you can't set headers, `login` and `api_key` also work as query or body parameters. Use the header if you have the choice.
 
 ```
 https://e621.net/posts.json?login=username&api_key=your_api_key
 ```
 
-Either way, API keys are only accepted on `.json`, `.xml`, or `.atom` requests made by an API client or with `fetch()`/`XMLHttpRequest`. Requests that look like a browser loading a page, image, or embed are refused with a `401`, even if the key is valid.
+API keys only work on `.json`, `.xml`, and `.atom` requests, made from an API client or with `fetch()`/`XMLHttpRequest`. If the request looks like a browser loading a page, image, or embed you'll get a `401`, even if the key is valid.
 
 ## OAuth
 
-e621 is also an OAuth 2.0 and OpenID Connect provider, for apps acting on behalf of other users. The configuration is at [`/.well-known/openid-configuration`](https://e621.net/.well-known/openid-configuration).
+If you're making an app that other people log in to, e621 can act as an OAuth 2.0 and OpenID Connect provider. Registering an application is currently limited to Staff+ and users who have been given access to the OAuth applications beta.
 
-- Only the authorization code flow is supported, with PKCE (`S256`), and refresh tokens.
-- Send the access token as `Authorization: Bearer <token>`.
-- API requests need the `full` scope. `openid`, `profile`, and `email` only cover the OpenID Connect endpoints like [`/oauth/userinfo`](/#/OpenID%20Connect).
-- Applications can only be registered by Staff+, or users given access to the OAuth applications beta, and can require a minimum user level.
+The only supported flow is authorization code with PKCE (`S256`). Refresh tokens are supported. The rest of the configuration can be found at [`/.well-known/openid-configuration`](https://e621.net/.well-known/openid-configuration).
+
+Access tokens are sent as `Authorization: Bearer <token>`. You need the `full` scope to use the API, as `openid`, `profile`, and `email` only work for the OpenID Connect endpoints like [`/oauth/userinfo`](/#/OpenID%20Connect). Applications can also set a minimum user level.
 
 ## CSRF Tokens
 
-Browser sessions (the `_danbooru_session` cookie) need a CSRF token for anything that isn't a GET request. Requests authenticated with the `Authorization` header don't, and neither do `login`/`api_key` requests that don't send a cross-site `Origin` header. If you're writing a userscript running on e621, the token is in the `csrf-token` meta tag.
+You only need to care about these if you're using a browser session (the `_danbooru_session` cookie), like in a userscript. Every request other than GET needs a token, which you can get from the `csrf-token` meta tag.
+
+Requests with an `Authorization` header don't need one. Requests using `login` and `api_key` don't either, unless they have a cross-site `Origin` header.
 
 ## Failures
 
-| Status | Meaning |
-|---|---|
-| `401` | The credentials were wrong, the account is banned, an API key was sent on a request that isn't an API request (see [API Keys](#api-keys)), or an OAuth token is missing the `full` scope or is below the application's minimum level |
-| `403` | You're logged in but can't do that, or the request is missing a user agent. See [Errors](/errors/). |
+A `401` means one of these:
 
-Invalid credentials always fail, they never fall back to being logged out.
+- Your username, API key, or token is wrong.
+- Your account is banned.
+- You used an API key on something that isn't an API request (see [API Keys](#api-keys)).
+- Your OAuth token doesn't have the `full` scope, or you're below the application's minimum level.
+
+A `403` means you're logged in but aren't allowed to do that, or that you forgot the user agent. See [Errors](/errors/) for what these look like.
+
+If you send bad credentials the request will always fail, even if it would have worked without them.

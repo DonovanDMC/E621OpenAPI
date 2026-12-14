@@ -1,18 +1,14 @@
 # DText
 
-DText is e621's text formatting language, a mix of Textile, BBCode, MediaWiki, and Markdown. It's used in comments, forum posts, wiki pages, DMails, blips, pool and post descriptions, notes, tickets, and user profiles. This is adapted from e621's [DText help page](https://e621.net/wiki_pages/e621:dtext).
+DText is what e621 uses to format text pretty much everywhere you can write something: comments, forum posts, wiki pages, DMails, blips, descriptions, notes, tickets, and profiles. It borrows from Textile, BBCode, MediaWiki, and Markdown.
 
-- [In the API](#in-the-api)
-- [Basic Formatting](#basic-formatting)
-- [Links](#links)
-- [Blocks](#blocks)
-- [Escaping](#escaping)
+Most of this page comes from e621's own [DText help page](https://e621.net/wiki_pages/e621:dtext).
 
 ## In the API
 
-- Fields like `body` and `description` are returned as raw DText, not HTML.
-- To render DText, use [`POST /dtext_preview.json`](/#/DText). It returns the HTML, and the data needed to show any `thumb #123` post thumbnails.
-- Each field has a maximum length:
+The API gives you raw DText in fields like `body` and `description`, not HTML. If you don't want to parse it yourself, [`POST /dtext_preview.json`](/#/DText) will turn it into HTML for you. The response also has the post data you need to show any thumbnails (`thumb #123`) in the text.
+
+These are the maximum lengths:
 
 | Field | Max length |
 |---|---|
@@ -34,16 +30,16 @@ DText is e621's text formatting language, a mix of Textile, BBCode, MediaWiki, a
 | `[sup]Superscript[/sup]` / `[sub]Subscript[/sub]` | Superscript / subscript |
 | `[spoiler]Spoiler[/spoiler]` | Hidden until clicked |
 | `` `inline code` `` | `inline code` |
-| `[color=red]Red[/color]` | Colored text. Takes color names, tag categories (ex: `artist`), or hex codes. Privileged+ only. |
+| `[color=red]Red[/color]` | Colored text. Can be a color name, a hex code, or a tag category like `artist`. Privileged+ only. |
 
 ## Links
 
 | DText | Result |
 |---|---|
 | `https://example.com` | Plain URLs are linked automatically |
-| `<https://example.com/link_(test)>` | A URL including characters like `)` at the end |
+| `<https://example.com/link_(test)>` | For URLs that end in something like `)` |
 | `"A link":https://example.com` | A link with a custom title |
-| `"A link":[https://example.com/link_(test)]` | A link with a title, and brackets around the URL |
+| `"A link":[https://example.com/link_(test)]` | Both of the above |
 | `"A link":/users` | A link within e621 |
 | `[[simple background]]` | A link to a wiki page |
 | `[[simple background\|Some text]]` | A wiki link with a custom title |
@@ -57,15 +53,15 @@ DText is e621's text formatting language, a mix of Textile, BBCode, MediaWiki, a
 
 | DText | Result |
 |---|---|
-| `[quote]Text[/quote]` | A quote. Takes a color like `[color]`, ex: `[quote=red]`. |
+| `[quote]Text[/quote]` | A quote. Can have a color like `[color]` does, `[quote=red]`. |
 | `[code]Text[/code]` | A code block |
 | `h1. Header` | A header, from `h1.` to `h6.` |
 | `* Item` | A list item. Use `**` for nested items. |
 | `[section]Text[/section]` | A collapsed section. Use `[section=Title]` for a title, and `[section,expanded=Title]` to expand it by default. |
 | `[#anchor]` | An anchor to link to. Letters, numbers, and underscores only. |
-| `[include=title]` | Wiki pages only. On its own line, shows the body of another wiki page. Up to 5 per page, and includes inside an included page show as links. The `body` in the API keeps the raw line. |
+| `[include=title]` | Wiki pages only. Shows the body of another wiki page, and must be on its own line. You can have up to 5 per page. Includes within the included page are shown as links. `body` in the API will still have the raw `[include]`. |
 
-Tables can be written like HTML:
+Tables are written the same way as in HTML:
 
 ```
 [table]
@@ -78,7 +74,7 @@ Tables can be written like HTML:
 [/table]
 ```
 
-Or with `ltable`, which separates cells with `|`, so cells can't contain one:
+There's also `ltable`, which is shorter. Cells are separated by `|`, so you can't use that character inside of one.
 
 ```
 [ltable]
@@ -89,4 +85,4 @@ Cell A1  | Cell B1
 
 ## Escaping
 
-Text in backticks or `[code]` blocks isn't parsed. To write a literal backtick, escape it with a backslash: `` \` ``.
+Put text in backticks or a `[code]` block if you don't want it to be parsed. If you need an actual backtick, put a backslash before it: `` \` ``.

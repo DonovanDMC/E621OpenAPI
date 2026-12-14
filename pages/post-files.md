@@ -1,13 +1,8 @@
 # Post Files
 
-- [File URLs](#file-urls)
-- [Formats](#formats)
-- [Video Files](#video-files)
-- [Hidden Files](#hidden-files)
-
 ## File URLs
 
-Every post's files are named by the file's MD5, and stored in folders named after the first two pairs of characters:
+Files are named after the MD5 of the original. The two folders before the name are the first four characters of the MD5, so `f3590a...` is in `f3/59`.
 
 | File | URL |
 |---|---|
@@ -17,15 +12,15 @@ Every post's files are named by the file's MD5, and stored in folders named afte
 | Video sample | `https://static1.e621.net/data/sample/f3/59/f3590a911a687c67c74fb4665a9635d3_480p.mp4` |
 | MP4 variant | `https://static1.e621.net/data/sample/f3/59/f3590a911a687c67c74fb4665a9635d3_alt.mp4` |
 
-- **Previews** are thumbnails, at most 256 pixels on each side, in `.jpg` and `.webp`. Images and videos have one, Flash posts don't.
-- **Samples** are smaller versions of large images, 850 pixels wide, in `.jpg` and `.webp`. Videos have one too, used as the poster image. Check `files.meta.has_sample` (or `sample.has` in the legacy format) before using it.
-- Use the URLs from the API instead of building them, the format isn't guaranteed to stay the same.
+Previews are the thumbnails you see when searching, and are at most 256 pixels on each side. Samples are smaller versions of large images, 850 pixels wide. Videos have one too, for the poster image. Both come in `.jpg` and `.webp`.
+
+Not every post has these. Flash posts don't have a preview, and samples only exist if `files.meta.has_sample` is true (`sample.has` in the legacy format).
+
+The API already gives you all of these URLs, so use those if you can. The format could change at some point.
 
 ## Formats
 
-Post endpoints return one of two formats.
-
-The default format has all of a post's files in a single `files` object:
+There are currently two formats for posts. The default one puts everything to do with files under `files`:
 
 ```json
 {
@@ -39,9 +34,9 @@ The default format has all of a post's files in a single `files` object:
 }
 ```
 
-The `mode` parameter changes which fields are returned. `thumbnail` returns a flat, much smaller object with just what's needed to show a thumbnail (`file_url`, `preview_url`, `sample_url`, `duration`, and so on).
+You can change which fields are returned with the `mode` parameter. If you're only showing thumbnails, `mode=thumbnail` returns a much smaller object without any nesting (`file_url`, `preview_url`, `sample_url`, `duration`, and so on).
 
-The legacy format, returned with `v1=true`, has `file`, `preview`, and `sample` objects instead. It's deprecated and will be removed, and `mode` is ignored with it:
+The legacy format splits them into `file`, `preview`, and `sample`. You can still get it with `v1=true`, but it's deprecated and will be removed, so don't use it for anything new. `mode` doesn't do anything here.
 
 ```json
 {
@@ -53,22 +48,22 @@ The legacy format, returned with `v1=true`, has `file`, `preview`, and `sample` 
 
 ## Video Files
 
-Videos have extra files, in `files.video` (or `sample.alternates` in the legacy format):
+Videos are converted to a few other formats and sizes. These are in `files.video`, or `sample.alternates` in the legacy format:
 
 | Key | What it is |
 |---|---|
 | `original` | The original file |
 | `variants.mp4` / `variants.webm` | The full resolution video converted to the other format |
-| `samples.720p` / `samples.480p` | Smaller MP4 versions. Only the sizes smaller than the original exist. |
+| `samples.720p` / `samples.480p` | Smaller MP4 versions. These only exist if the original is larger. |
 
-Each one has a `url`, `width`, `height`, `size`, `fps`, and `codec`. For the best compatibility, play the `mp4` variant, or a sample on slow connections.
+They all have a `url`, `width`, `height`, `size`, `fps`, and `codec`. If you just need something that will play anywhere, use the `mp4` variant, or one of the samples if the connection is slow.
 
 ## Hidden Files
 
-File URLs are `null` when you can't see the post's files:
+Sometimes you'll get a post where the file URLs are `null`. This happens if:
 
-- **Deleted posts**, unless you're staff.
-- **Login required:** some posts are hidden from logged out users.
-- **Safe mode** (and e926.net) hides posts that aren't rated safe.
+- The post is deleted, and you aren't staff.
+- The post is only visible to logged in users, and you aren't logged in.
+- You're using safe mode or e926.net, and the post isn't rated safe.
 
-The post itself is still returned, so check for `null` before using a URL. The MD5 is still included, but building the URL yourself won't work for deleted posts, which are moved to a protected location.
+You still get the rest of the post, including the MD5, so make sure to check for this. Making the URL yourself won't get you the file for a deleted post, as those are moved somewhere protected.

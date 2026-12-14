@@ -1,14 +1,10 @@
 # DB Exports
 
-e621 publishes daily exports of its public data as gzipped CSV files. If you need a large amount of data, like every post or tag, download these instead of crawling the API.
-
-- [Files](#files)
-- [Columns](#columns)
-- [Usage Notes](#usage-notes)
+Once a day, e621 dumps its public data into gzipped CSV files. If you want every post or every tag, download these rather than crawling the API.
 
 ## Files
 
-[`GET /db_exports.json`](/#/System) lists the exports, with their URL, size, SHA-256 checksum, and when they were last generated:
+[`GET /db_exports.json`](/#/System) returns the list of files. `checksum` is SHA-256.
 
 ```json
 {
@@ -21,7 +17,7 @@ e621 publishes daily exports of its public data as gzipped CSV files. If you nee
 }
 ```
 
-The exports are regenerated every day at 04:00 UTC, and the file names don't change. Use `updated_at` or `checksum` to tell when a new export is available.
+New exports are generated at 04:00 UTC and replace the old ones under the same name, so check `updated_at` or `checksum` to see if there's a new one.
 
 | Export | Contents |
 |---|---|
@@ -38,7 +34,7 @@ The exports are regenerated every day at 04:00 UTC, and the file names don't cha
 
 ## Columns
 
-Each file starts with a header row. Some of the larger exports:
+The first row of each file has the column names. These are the columns for some of the exports:
 
 | Export | Columns |
 |---|---|
@@ -50,7 +46,6 @@ Each file starts with a header row. Some of the larger exports:
 
 ## Usage Notes
 
-- `tags.category` is a number, see [Tag Categories](/tag-categories/).
-- Array columns like `pools.post_ids` use PostgreSQL's format, ex: `{1,2,3}`.
-- File URLs aren't included in `posts`, see [Post Files](/post-files/) for how they relate to the `md5`.
-- To keep an export up to date, page through newer records with `page=a<id>`, see [Pagination](/pagination/#iterating-everything).
+The `category` column in `tags` is a number, which you can look up in [Tag Categories](/tag-categories/). Arrays, like `post_ids` in `pools`, are in PostgreSQL's format (`{1,2,3}`). `posts` doesn't have file URLs, but they're based on the `md5`. See [Post Files](/post-files/) for how that works.
+
+If you need anything newer than the export, take the highest id in it and get the rest from the API with `page=a<id>`. This is explained in [Pagination](/pagination/#iterating-everything). It will only get you new records, not changes to ones you already have.
