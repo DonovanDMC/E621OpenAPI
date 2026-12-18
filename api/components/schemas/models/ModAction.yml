@@ -136,6 +136,7 @@ oneOf:
           - avoid_posting_update
       values:
         type: object
+        description: "`staff_notes` and `old_staff_notes` are only shown to staff."
         properties:
           id:
             type: integer
