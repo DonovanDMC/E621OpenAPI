@@ -12,6 +12,7 @@ requestBody:
         required:
         - takedown[email]
         - takedown[reason]
+        - takedown[source]
         properties:
           takedown[email]:
             type: string
