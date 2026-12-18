@@ -14,8 +14,10 @@ parameters:
         - id_asc
         - id_desc
         - name
+        - name_desc
         - date
         - count
+        - count_asc
         - similarity
   - in: query
     name: search[fuzzy_name_matches]
