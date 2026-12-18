@@ -162,7 +162,7 @@ The units for `age:` are `s`, `mi`, `h`, `d`, `w`, `mo`, and `y`, or you can wri
 
 | Search | What it does |
 |---|---|
-| `source:*example.com` | Posts with a source starting with the value. Use wildcards as needed. |
+| `source:*example.com` | Posts with a source starting with the value. Use wildcards as needed. Case-insensitive. |
 | `source:none` / `source:any` | Posts with no source, or any source |
 | `description:whatever` | Posts with a description containing the text |
 | `note:whatever` | Posts with a note containing the text |
