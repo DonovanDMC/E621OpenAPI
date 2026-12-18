@@ -1078,7 +1078,7 @@ paths:
   /tag_aliases/{id}/undo.json:
     post:
       $ref: "./paths/tag_aliases/undo.yaml"
-  /tag_alias_requests.json:
+  /tag_alias_request.json:
     post:
       $ref: "./paths/tag_alias_requests/create.yaml"
   /tag_alias_request/check.json:
@@ -1101,7 +1101,7 @@ paths:
   /tag_implications/{id}/undo.json:
     post:
       $ref: "./paths/tag_implications/undo.yaml"
-  /tag_implication_requests.json:
+  /tag_implication_request.json:
     post:
       $ref: "./paths/tag_implication_requests/create.yaml"
   /tag_implication_request/check.json:
