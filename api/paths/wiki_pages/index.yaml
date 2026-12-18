@@ -14,7 +14,10 @@ parameters:
         - id_asc
         - id_desc
         - title
+        - title_desc
         - post_count
+        - post_count_asc
+        - updated_at_asc
   - in: query
     name: search[title]
     schema:
