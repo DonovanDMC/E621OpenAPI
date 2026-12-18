@@ -28,6 +28,7 @@
   "staff/discord_reports#*": "HTML only route",
   "staff/post_diffs#*": "HTML only route",
   "staff/user_cleanups#show": "HTML only route",
+  "sitemaps#*": "HTML only route",
   "static#*": "HTML only route",
   "terms_of_uses#*": "HTML only route",
   "user_sessions#*": "HTML only route",
