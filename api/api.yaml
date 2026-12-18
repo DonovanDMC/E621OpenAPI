@@ -610,6 +610,9 @@ paths:
   /dmails/{id}/mark_as_unread.json:
     put:
       $ref: "./paths/dmails/mark_as_unread.yaml"
+  /dmails/{id}/undelete.json:
+    put:
+      $ref: "./paths/dmails/undelete.yaml"
   /dmails/mark_all_as_read.json:
     put:
       $ref: "./paths/dmails/mark_all_as_read.yaml"

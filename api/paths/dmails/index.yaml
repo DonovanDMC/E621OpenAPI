@@ -38,6 +38,7 @@ parameters:
       type: boolean
   - in: query
     name: search[is_deleted]
+    description: Only Staff+ can list deleted dmails, for everyone else deleted dmails are never returned.
     schema:
       type: boolean
   - in: query

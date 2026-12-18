@@ -5,7 +5,7 @@ tags:
 security:
   - basicAuth: []
 description: |
-  Fetching a dmail will not mark it as read. 
+  Fetching a dmail will not mark it as read. Deleted dmails can only be fetched by Staff+.
   Unless the dmail is owned:
   - The current user must be staff and the dmail must be to or from the automod
   - The current user must be Moderator+ and a ticket must exist for the dmail

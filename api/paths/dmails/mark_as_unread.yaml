@@ -4,6 +4,7 @@ tags:
   - DMails
 security:
   - basicAuth: []
+description: Deleted dmails cannot be marked as unread.
 parameters:
   - $ref: "../../components/parameters/path/id.yaml"
 responses:
