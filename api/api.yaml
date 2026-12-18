@@ -323,6 +323,14 @@ components:
       $ref: "./components/schemas/models/TagImplication.yml"
     TagPreview:
       $ref: "./components/schemas/models/TagPreview.yml"
+    TagRelationshipRequestCheckAction:
+      $ref: "./components/schemas/models/TagRelationshipRequestCheckAction.yml"
+    TagRelationshipRequestCheckRelated:
+      $ref: "./components/schemas/models/TagRelationshipRequestCheckRelated.yml"
+    TagRelationshipRequestCheckTag:
+      $ref: "./components/schemas/models/TagRelationshipRequestCheckTag.yml"
+    TagRelationshipRequestCheckWarning:
+      $ref: "./components/schemas/models/TagRelationshipRequestCheckWarning.yml"
     TagSubscription:
       $ref: "./components/schemas/models/TagSubscription.yml"
     TagTypeVersion:
@@ -384,6 +392,8 @@ components:
       $ref: "./components/schemas/responses/NotFoundResponse.yml"
     OAuthError:
       $ref: "./components/schemas/responses/OAuthError.yml"
+    TagRelationshipRequestCheckResponse:
+      $ref: "./components/schemas/responses/TagRelationshipRequestCheckResponse.yml"
   responses:
     NotFound:
       $ref: "./components/responses/notFound.yaml"
@@ -1033,6 +1043,9 @@ paths:
   /tag_alias_requests.json:
     post:
       $ref: "./paths/tag_alias_requests/create.yaml"
+  /tag_alias_request/check.json:
+    get:
+      $ref: "./paths/tag_alias_requests/check.yaml"
 
   /tag_implications.json:
     get:
@@ -1053,6 +1066,9 @@ paths:
   /tag_implication_requests.json:
     post:
       $ref: "./paths/tag_implication_requests/create.yaml"
+  /tag_implication_request/check.json:
+    get:
+      $ref: "./paths/tag_implication_requests/check.yaml"
 
   /tag_subscriptions.json:
     get:

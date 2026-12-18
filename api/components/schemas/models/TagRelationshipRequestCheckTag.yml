@@ -1,0 +1,26 @@
+type: object
+required:
+  - name
+  - exists
+  - post_count
+  - category
+  - category_name
+properties:
+  name:
+    type: string
+  exists:
+    type: boolean
+  post_count:
+    type: integer
+  category:
+    allOf:
+      - $ref: "../enums/TagCategory.yml"
+    type: integer
+    nullable: true
+    description: Null if the tag doesn't exist.
+  category_name:
+    allOf:
+      - $ref: "../enums/TagCategoryNames.yml"
+    type: string
+    nullable: true
+    description: Null if the tag doesn't exist.

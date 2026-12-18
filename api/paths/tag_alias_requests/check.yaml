@@ -1,0 +1,25 @@
+summary: Check Tag Alias
+operationId: tag_alias_requests#check
+tags:
+- Tag Aliases
+security:
+- basicAuth: []
+description: Checks a tag alias request without creating it, returning any errors, warnings and related requests.
+parameters:
+- in: query
+  name: antecedent_name
+  schema:
+    type: string
+- in: query
+  name: consequent_name
+  schema:
+    type: string
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          "$ref": "../../components/schemas/responses/TagRelationshipRequestCheckResponse.yml"
+  403:
+    "$ref": "../../components/responses/accessDenied.yaml"

@@ -1,0 +1,27 @@
+type: object
+required:
+  - type
+  - id
+  - status
+  - label
+  - url
+  - note
+properties:
+  type:
+    type: string
+    enum:
+      - alias
+      - implication
+      - bulk_update_request
+  id:
+    type: integer
+  status:
+    type: string
+  label:
+    type: string
+  url:
+    type: string
+    description: A relative url.
+  note:
+    type: string
+    description: How it relates to the request.

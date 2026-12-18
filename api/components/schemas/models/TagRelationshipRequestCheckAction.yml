@@ -1,0 +1,13 @@
+type: object
+description: A suggested change to the request.
+required:
+  - label
+  - antecedent_name
+  - consequent_name
+properties:
+  label:
+    type: string
+  antecedent_name:
+    type: string
+  consequent_name:
+    type: string

@@ -1,0 +1,43 @@
+type: object
+required:
+  - antecedent_name
+  - consequent_name
+  - antecedent
+  - consequent
+  - errors
+  - warnings
+  - related
+properties:
+  antecedent_name:
+    type: string
+    description: The normalized antecedent name.
+  consequent_name:
+    type: string
+    description: The normalized consequent name.
+  antecedent:
+    allOf:
+      - $ref: "../models/TagRelationshipRequestCheckTag.yml"
+    type: object
+    nullable: true
+    description: Null if the name is blank.
+  consequent:
+    allOf:
+      - $ref: "../models/TagRelationshipRequestCheckTag.yml"
+    type: object
+    nullable: true
+    description: Null if the name is blank.
+  errors:
+    type: array
+    description: Problems that would stop the request from being created.
+    items:
+      type: string
+  warnings:
+    type: array
+    description: Advisory warnings, these don't stop the request from being created. Empty unless both names are given.
+    items:
+      $ref: "../models/TagRelationshipRequestCheckWarning.yml"
+  related:
+    type: array
+    description: Up to 10 related aliases, implications and bulk update requests. Empty unless both names are given.
+    items:
+      $ref: "../models/TagRelationshipRequestCheckRelated.yml"
