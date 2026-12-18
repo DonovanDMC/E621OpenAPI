@@ -27,6 +27,9 @@ requestBody:
             type: string
           user[base_upload_limit]:
             type: integer
+          user[target_upload_slots]:
+            type: integer
+            description: Sets the user's maximum upload slots by adjusting `base_upload_limit` for their current approved and deleted counts. Overrides `user[base_upload_limit]` if both are given. Clamped between 0 and the upload slot ceiling.
           user[enable_privacy_mode]:
             type: boolean
           user[email]:
