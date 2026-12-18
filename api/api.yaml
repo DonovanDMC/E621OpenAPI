@@ -613,6 +613,9 @@ paths:
   /dmails/mark_all_as_read.json:
     put:
       $ref: "./paths/dmails/mark_all_as_read.yaml"
+  /dmails/bulk_delete.json:
+    put:
+      $ref: "./paths/dmails/bulk_delete.yaml"
 
   /dtext_preview.json:
     post:

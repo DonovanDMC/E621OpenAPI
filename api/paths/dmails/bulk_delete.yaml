@@ -1,0 +1,33 @@
+summary: Bulk Delete DMails
+operationId: dmails#bulk_delete
+tags:
+  - DMails
+security:
+  - basicAuth: []
+description: Deletes your copies of the given dmails, and marks them as read. Ids that aren't yours or are already deleted are skipped. At most 320 ids are used.
+requestBody:
+  content:
+    application/x-www-form-urlencoded:
+      schema:
+        type: object
+        required:
+          - ids
+        properties:
+          ids:
+            type: string
+            description: Comma separated list of dmail ids.
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          type: object
+          required:
+            - deleted
+          properties:
+            deleted:
+              type: integer
+              description: The number of dmails deleted.
+  403:
+    $ref: "../../components/responses/accessDenied.yaml"
