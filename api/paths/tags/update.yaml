@@ -15,6 +15,7 @@ requestBody:
         properties:
           tag[category]:
             "$ref": "../../components/schemas/enums/TagCategory.yml"
+            description: Must stay invalid while the tag is aliased to invalid_tag.
           tag[is_locked]:
             description: Must be Admin+.
             type: boolean
