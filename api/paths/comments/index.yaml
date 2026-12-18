@@ -27,7 +27,7 @@ parameters:
         - post
   - in: query
     name: search[body_matches]
-    description: Unless it contains a `*`, only the newest 1,000 matching comments are returned, and numbered pages stop there.
+    description: Unless it contains a `*`, only the newest 1,000 matching comments are returned, and numbered pages stop there. A search that is too broad returns a 422.
     schema:
       type: string
   - in: query
@@ -78,3 +78,5 @@ responses:
           type: array
           items:
             $ref: "../../components/schemas/models/Comment.yml"
+  422:
+    $ref: "../../components/responses/messageError.yaml"
