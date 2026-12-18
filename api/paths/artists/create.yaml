@@ -19,6 +19,7 @@ requestBody:
         properties:
           artist[name]:
             type: string
+            description: Rejected if a tag with this name exists outside the artist category, unless you're Staff+ or can edit avoid posting entries.
           artist[other_names][]:
             type: array
             items:
