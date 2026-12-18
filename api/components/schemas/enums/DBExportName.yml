@@ -2,6 +2,7 @@ type: string
 enum:
   - artists
   - bulk_update_requests
+  - notes
   - pools
   - post_replacements
   - posts

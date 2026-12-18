@@ -29,6 +29,7 @@ New exports are generated at 04:00 UTC and replace the old ones under the same n
 | `tag_implications` | Tag implications, with their votes |
 | `bulk_update_requests` | Bulk update requests |
 | `artists` | Artists |
+| `notes` | Every note, including inactive ones |
 | `pools` | Pools, with their post ids |
 | `wiki_pages` | Wiki pages, with their DText bodies |
 
@@ -41,6 +42,7 @@ The first row of each file has the column names. These are the columns for some 
 | `posts` | `id`, `uploader_id`, `created_at`, `md5`, `source`, `rating`, `image_width`, `image_height`, `tag_string`, `locked_tags`, `fav_count`, `file_ext`, `parent_id`, `change_seq`, `approver_id`, `file_size`, `comment_count`, `description`, `duration`, `updated_at`, `is_deleted`, `is_pending`, `is_flagged`, `score`, `up_score`, `down_score`, `is_rating_locked`, `is_status_locked`, `is_note_locked`, `bg_color`, `last_noted_at`, `last_commented_at` |
 | `tags` | `id`, `name`, `category`, `post_count`, `created_at`, `updated_at`, `is_locked` |
 | `tag_aliases` | `id`, `antecedent_name`, `consequent_name`, `created_at`, `status`, `forum_post_id`, `forum_topic_id`, `reason`, `updated_at`, `creator_id`, `approver_id`, `post_count`, `down_votes`, `meh_votes`, `up_votes` |
+| `notes` | `id`, `post_id`, `creator_id`, `x`, `y`, `width`, `height`, `body`, `is_active`, `version`, `created_at`, `updated_at` |
 | `pools` | `id`, `name`, `created_at`, `updated_at`, `creator_id`, `description`, `is_active`, `category`, `post_ids` |
 | `wiki_pages` | `id`, `created_at`, `updated_at`, `title`, `body`, `creator_id`, `updater_id`, `is_locked`, `parent` |
 
