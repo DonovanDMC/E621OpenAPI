@@ -25,11 +25,13 @@ requestBody:
             description: Only takedowns that are pending or inactive can be moved between the two. Pending takedowns are automatically marked inactive after 45 days without updates.
           takedown_posts:
             type: string
+            description: Sent as `takedown_posts[<post_id>]=1` for each post to delete. Posts not marked are kept.
           process_takedown:
             type: boolean
-            description: If not truthy, the takedown will be denied.
+            description: If truthy, processes the takedown in the background. Marked posts are deleted, the rest are undeleted, and the status is set to approved, denied or partial. Otherwise the takedown is only saved.
           delete_reason:
             type: string
+            description: Added to the deletion reason of deleted posts when processing.
 responses:
   204:
     description: Success
