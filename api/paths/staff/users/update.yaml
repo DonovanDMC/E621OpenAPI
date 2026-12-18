@@ -51,6 +51,9 @@ requestBody:
             type: boolean
           user[raised_favorite_limit]:
             type: boolean
+          user[upload_karma]:
+            type: integer
+            description: Must have the bd staff user flag to use, ignored otherwise.
 responses:
   302:
     description: Success, redirects to the user
