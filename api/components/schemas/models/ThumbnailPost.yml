@@ -79,6 +79,7 @@ properties:
     $ref: "../enums/UpDownMehVote.yml"
   comment_count:
     type: integer
+    description: Hidden comments are only counted for Staff+. Always 0 for others if comments are disabled.
   flags:
     type: string
     description: |

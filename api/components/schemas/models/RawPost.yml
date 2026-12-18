@@ -41,6 +41,7 @@ required:
   - tag_count_invalid
   - description
   - comment_count
+  - public_comment_count
   - change_seq
   - tag_count_lore
   - bg_color
@@ -147,6 +148,10 @@ properties:
     type: string
   comment_count:
     type: integer
+    description: Includes hidden comments.
+  public_comment_count:
+    type: integer
+    description: Excludes hidden comments.
   change_seq:
     type: integer
   tag_count_lore:

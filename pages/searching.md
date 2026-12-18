@@ -41,7 +41,7 @@ If you don't pick an order you'll get the newest posts first, which is the same 
 | `order:id_desc` | Newest to oldest |
 | `order:score` | Highest score first |
 | `order:favcount` | Most favorites first |
-| `order:comment_count` | Most comments first |
+| `order:comment_count` | Most comments first. Hidden comments aren't counted. |
 | `order:comment` | Most recently commented first |
 | `order:comment_bumped` | Most recently bumped by a comment first |
 | `order:note` | Most recently noted first |
@@ -98,7 +98,7 @@ You can use [ranges](#range-syntax) with all of these.
 | `id:100` | The post with id 100 |
 | `score:100` | Posts with a score of 100 |
 | `favcount:100` | Posts with 100 favorites |
-| `comment_count:100` | Posts with 100 comments |
+| `comment_count:100` | Posts with 100 comments. Hidden comments aren't counted. |
 | `tagcount:2` | Posts with 2 tags |
 | `<short>tags:2` | Posts with 2 tags of a category. One of `gentags`, `arttags`, `conttags`, `copytags`, `chartags`, `spectags`, `invtags`, `metatags`, or `lortags`. |
 | `change:100` | Posts with a change sequence of 100 |
