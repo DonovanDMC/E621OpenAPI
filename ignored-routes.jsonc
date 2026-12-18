@@ -17,6 +17,7 @@
   "artists_short#show": "HTML only route",
   "auths#{login,totp}": "HTML only route",
   "emails#*": "HTML only route",
+  "forum_topics#show_post": "HTML only route",
   "forums#*": "HTML only route",
   "maintenance/user/deletions#show": "HTML only route",
   "maintenance/user/email_{changes,notifications}#*": "HTML only route",
