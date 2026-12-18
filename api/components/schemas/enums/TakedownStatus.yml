@@ -1,0 +1,7 @@
+type: string
+enum:
+  - approved
+  - denied
+  - inactive
+  - partial
+  - pending

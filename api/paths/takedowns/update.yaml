@@ -17,6 +17,12 @@ requestBody:
             type: string
           takedown[reason_hidden]:
             type: boolean
+          takedown[status]:
+            type: string
+            enum:
+            - pending
+            - inactive
+            description: Only takedowns that are pending or inactive can be moved between the two. Pending takedowns are automatically marked inactive after 45 days without updates.
           takedown_posts:
             type: string
           process_takedown:

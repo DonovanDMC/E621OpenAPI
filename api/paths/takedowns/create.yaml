@@ -39,7 +39,7 @@ requestBody:
             items:
               type: integer
           takedown[status]:
-            type: string
+            "$ref": "../../components/schemas/enums/TakedownStatus.yml"
             description: Must have the bd staff user flag to use.
 responses:
   201:

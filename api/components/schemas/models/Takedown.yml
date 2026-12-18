@@ -11,12 +11,7 @@ properties:
   id:
     type: integer
   status:
-    type: string
-    enum:
-      - approved
-      - denied
-      - partial
-      - pending
+    $ref: "../enums/TakedownStatus.yml"
   approver_id:
     type: integer
     nullable: true

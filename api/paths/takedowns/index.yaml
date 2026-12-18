@@ -20,7 +20,7 @@ parameters:
   - in: query
     name: search[status]
     schema:
-      type: string
+      $ref: "../../components/schemas/enums/TakedownStatus.yml"
   - in: query
     name: search[source]
     description: Must be Moderator+ or Approver to use.

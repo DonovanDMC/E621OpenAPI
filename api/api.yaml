@@ -118,6 +118,8 @@ components:
       $ref: "./components/schemas/enums/TagCategoryNames.yml"
     TagRequestStatus:
       $ref: "./components/schemas/enums/TagRequestStatus.yml"
+    TakedownStatus:
+      $ref: "./components/schemas/enums/TakedownStatus.yml"
     TicketStatus:
       $ref: "./components/schemas/enums/TicketStatus.yml"
     TicketType:
