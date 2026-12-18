@@ -14,12 +14,15 @@ parameters:
         - id_asc
         - id_desc
         - name
+        - name_desc
         - shortname
         - post_count
         - postcount
+        - post_count_asc
         - created_at
         - updated_at
         - update
+        - updated_at_asc
   - in: query
     name: search[creator_id]
     schema:
