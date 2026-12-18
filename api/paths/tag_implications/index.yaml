@@ -16,6 +16,7 @@ parameters:
         - created_at
         - updated_at
         - name
+        - name_desc
         - tag_count
         - score_desc
         - score_asc
