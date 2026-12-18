@@ -1,0 +1,12 @@
+type: object
+required:
+  - s
+  - q
+  - e
+properties:
+  s:
+    type: integer
+  q:
+    type: integer
+  e:
+    type: integer

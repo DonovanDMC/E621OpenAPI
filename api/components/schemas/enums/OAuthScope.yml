@@ -4,3 +4,4 @@ enum:
   - profile
   - email
   - full
+  - wrapped

@@ -1,0 +1,12 @@
+type: object
+description: The year runs from December 8th of the previous year (inclusive) to December 8th (exclusive), in UTC.
+required:
+  - start
+  - end
+properties:
+  start:
+    type: string
+    format: date-time
+  end:
+    type: string
+    format: date-time

@@ -1,0 +1,24 @@
+type: object
+required:
+  - count
+  - deleted
+  - pending
+  - score_total
+  - fav_total
+  - top
+properties:
+  count:
+    type: integer
+  deleted:
+    type: integer
+  pending:
+    type: integer
+  score_total:
+    type: integer
+  fav_total:
+    type: integer
+  top:
+    type: array
+    description: Up to 3 of your uploads with the most favorites.
+    items:
+      $ref: "./WrappedPost.yml"

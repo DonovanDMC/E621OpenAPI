@@ -1,0 +1,19 @@
+type: object
+description: The names of the tag categories used as keys in `favorites.top_tags`.
+required:
+  - "0"
+  - "1"
+  - "3"
+  - "4"
+  - "5"
+properties:
+  "0":
+    $ref: "../enums/TagCategoryNames.yml"
+  "1":
+    $ref: "../enums/TagCategoryNames.yml"
+  "3":
+    $ref: "../enums/TagCategoryNames.yml"
+  "4":
+    $ref: "../enums/TagCategoryNames.yml"
+  "5":
+    $ref: "../enums/TagCategoryNames.yml"

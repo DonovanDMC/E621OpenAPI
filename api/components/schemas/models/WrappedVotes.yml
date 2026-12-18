@@ -1,0 +1,15 @@
+type: object
+required:
+  - up
+  - down
+  - by_month
+properties:
+  up:
+    type: integer
+  down:
+    type: integer
+  by_month:
+    type: array
+    description: 12 counts, January first, in your time zone.
+    items:
+      type: integer

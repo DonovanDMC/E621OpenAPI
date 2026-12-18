@@ -1,0 +1,33 @@
+type: object
+required:
+  - name
+  - count
+  - share
+  - site_share
+  - vs_site
+  - rank_score
+  - example_post
+properties:
+  name:
+    type: string
+  count:
+    type: integer
+    description: How many of your favorites in the year have this tag.
+  share:
+    type: number
+    description: The fraction of your favorites in the year that have this tag.
+  site_share:
+    type: number
+    description: The fraction of active posts on the site that have this tag.
+  vs_site:
+    type: number
+    description: "`share` divided by `site_share`."
+  rank_score:
+    type: number
+    description: Balances `share` against how unusual the tag is compared to the site.
+  example_post:
+    allOf:
+      - $ref: "./WrappedPost.yml"
+    type: object
+    nullable: true
+    description: Your highest scoring favorite with this tag that an image can be shown for.

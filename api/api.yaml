@@ -375,6 +375,40 @@ components:
       $ref: "./components/schemas/models/WikiPage.yml"
     WikiPageVersion:
       $ref: "./components/schemas/models/WikiPageVersion.yml"
+    WrappedBusiestDay:
+      $ref: "./components/schemas/models/WrappedBusiestDay.yml"
+    WrappedCategories:
+      $ref: "./components/schemas/models/WrappedCategories.yml"
+    WrappedContributions:
+      $ref: "./components/schemas/models/WrappedContributions.yml"
+    WrappedFavorites:
+      $ref: "./components/schemas/models/WrappedFavorites.yml"
+    WrappedFirstFavorite:
+      $ref: "./components/schemas/models/WrappedFirstFavorite.yml"
+    WrappedLifetime:
+      $ref: "./components/schemas/models/WrappedLifetime.yml"
+    WrappedPeriod:
+      $ref: "./components/schemas/models/WrappedPeriod.yml"
+    WrappedPost:
+      $ref: "./components/schemas/models/WrappedPost.yml"
+    WrappedRatingSplit:
+      $ref: "./components/schemas/models/WrappedRatingSplit.yml"
+    WrappedReport:
+      $ref: "./components/schemas/models/WrappedReport.yml"
+    WrappedRisingTag:
+      $ref: "./components/schemas/models/WrappedRisingTag.yml"
+    WrappedStreak:
+      $ref: "./components/schemas/models/WrappedStreak.yml"
+    WrappedTagStat:
+      $ref: "./components/schemas/models/WrappedTagStat.yml"
+    WrappedTopTags:
+      $ref: "./components/schemas/models/WrappedTopTags.yml"
+    WrappedUploads:
+      $ref: "./components/schemas/models/WrappedUploads.yml"
+    WrappedUser:
+      $ref: "./components/schemas/models/WrappedUser.yml"
+    WrappedVotes:
+      $ref: "./components/schemas/models/WrappedVotes.yml"
     # Responses
     AccessDeniedResponse:
       $ref: "./components/schemas/responses/AccessDeniedResponse.yml"
@@ -394,6 +428,8 @@ components:
       $ref: "./components/schemas/responses/OAuthError.yml"
     TagRelationshipRequestCheckResponse:
       $ref: "./components/schemas/responses/TagRelationshipRequestCheckResponse.yml"
+    WrappedReportStatusResponse:
+      $ref: "./components/schemas/responses/WrappedReportStatusResponse.yml"
   responses:
     NotFound:
       $ref: "./components/responses/notFound.yaml"
@@ -1464,3 +1500,7 @@ paths:
   /stats.json:
     get:
       $ref: "./paths/stats/index.yaml"
+
+  /wrapped/{year}.json:
+    get:
+      $ref: "./paths/wrapped_reports/show.yaml"

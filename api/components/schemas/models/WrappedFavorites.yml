@@ -1,0 +1,80 @@
+type: object
+required:
+  - count
+  - previous_count
+  - by_month
+  - by_weekday
+  - by_hour
+  - busiest_day
+  - longest_streak
+  - active_days
+  - first
+  - rating_split
+  - top_tags
+  - distinctive_tags
+  - rising_tags
+  - top_posts
+  - featured_post
+properties:
+  count:
+    type: integer
+  previous_count:
+    type: integer
+    description: Favorites in the previous year.
+  by_month:
+    type: array
+    description: 12 counts, January first, in your time zone.
+    items:
+      type: integer
+  by_weekday:
+    type: array
+    description: 7 counts, Sunday first, in your time zone.
+    items:
+      type: integer
+  by_hour:
+    type: array
+    description: 24 counts, midnight first, in your time zone.
+    items:
+      type: integer
+  busiest_day:
+    allOf:
+      - $ref: "./WrappedBusiestDay.yml"
+    type: object
+    nullable: true
+  longest_streak:
+    allOf:
+      - $ref: "./WrappedStreak.yml"
+    type: object
+    nullable: true
+  active_days:
+    type: integer
+  first:
+    allOf:
+      - $ref: "./WrappedFirstFavorite.yml"
+    type: object
+    nullable: true
+  rating_split:
+    $ref: "./WrappedRatingSplit.yml"
+  top_tags:
+    $ref: "./WrappedTopTags.yml"
+  distinctive_tags:
+    type: array
+    description: Up to 10 general and species tags with at least 3 favorites, ranked by `rank_score`.
+    items:
+      $ref: "./WrappedTagStat.yml"
+  rising_tags:
+    type: array
+    description: Up to 5 tags with at least 5 favorites whose share grew the most since the previous year.
+    items:
+      $ref: "./WrappedRisingTag.yml"
+  top_posts:
+    type: array
+    description: Up to 9 of your highest scoring favorites that an image can be shown for.
+    items:
+      $ref: "./WrappedPost.yml"
+  featured_post:
+    allOf:
+      - $ref: "./WrappedPost.yml"
+    type: object
+    nullable: true
+    description: The favorite that best matches your top tags.

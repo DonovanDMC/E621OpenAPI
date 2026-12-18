@@ -1,0 +1,29 @@
+type: object
+description: Up to 10 tags per category, keyed by tag category id. Broad tags are left out when a more specific tag that implies them covers enough of their favorites.
+required:
+  - "0"
+  - "1"
+  - "3"
+  - "4"
+  - "5"
+properties:
+  "0":
+    type: array
+    items:
+      $ref: "./WrappedTagStat.yml"
+  "1":
+    type: array
+    items:
+      $ref: "./WrappedTagStat.yml"
+  "3":
+    type: array
+    items:
+      $ref: "./WrappedTagStat.yml"
+  "4":
+    type: array
+    items:
+      $ref: "./WrappedTagStat.yml"
+  "5":
+    type: array
+    items:
+      $ref: "./WrappedTagStat.yml"

@@ -1,0 +1,46 @@
+type: object
+required:
+  - schema_version
+  - year
+  - final
+  - generated_at
+  - period
+  - time_zone
+  - user
+  - favorites
+  - votes
+  - uploads
+  - contributions
+  - lifetime
+  - categories
+properties:
+  schema_version:
+    type: integer
+    description: Bumped whenever the shape of the report changes.
+  year:
+    type: integer
+  final:
+    type: boolean
+    description: False for a preview of a year that hasn't ended. Previews only cover activity up to `generated_at`.
+  generated_at:
+    type: string
+    format: date-time
+  period:
+    $ref: "./WrappedPeriod.yml"
+  time_zone:
+    type: string
+    description: The IANA name of your time zone, which the hour, day and month breakdowns use.
+  user:
+    $ref: "./WrappedUser.yml"
+  favorites:
+    $ref: "./WrappedFavorites.yml"
+  votes:
+    $ref: "./WrappedVotes.yml"
+  uploads:
+    $ref: "./WrappedUploads.yml"
+  contributions:
+    $ref: "./WrappedContributions.yml"
+  lifetime:
+    $ref: "./WrappedLifetime.yml"
+  categories:
+    $ref: "./WrappedCategories.yml"

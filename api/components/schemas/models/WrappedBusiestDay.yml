@@ -1,0 +1,11 @@
+type: object
+required:
+  - date
+  - count
+properties:
+  date:
+    type: string
+    format: date
+    description: In your time zone.
+  count:
+    type: integer

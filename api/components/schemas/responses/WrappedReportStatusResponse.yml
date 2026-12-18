@@ -1,0 +1,19 @@
+type: object
+required:
+  - status
+properties:
+  status:
+    type: string
+    enum:
+      - pending
+      - failed
+      - not_available
+      - invalid_year
+      - unauthorized
+  retry_after:
+    type: integer
+    description: Seconds to wait before trying again. Only present for `pending` and `failed`.
+  available_at:
+    type: string
+    format: date-time
+    description: When the year ends and the report becomes available. Only present for `not_available`.

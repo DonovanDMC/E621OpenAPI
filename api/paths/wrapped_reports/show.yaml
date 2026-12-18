@@ -1,0 +1,68 @@
+summary: Get Wrapped Report
+operationId: wrapped_reports#show
+tags:
+  - Wrapped
+security:
+  - basicAuth: []
+  - openId:
+      - wrapped
+  - openId:
+      - full
+description: |
+  Your e621 Wrapped (year in review) report. This always reports on the current user, there's no way to get someone else's.
+
+  Reports are built in the background. The first request queues it and returns a `202`, poll again after the `Retry-After` header until you get a `200`. Once a year has ended its report is never rebuilt.
+
+  The `wrapped` OAuth scope can only be requested by applications configured for it by staff.
+parameters:
+  - in: path
+    name: year
+    required: true
+    schema:
+      type: integer
+      minimum: 2007
+responses:
+  200:
+    description: Success
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/models/WrappedReport.yml"
+  202:
+    description: The report is being built.
+    headers:
+      Retry-After:
+        schema:
+          type: integer
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/responses/WrappedReportStatusResponse.yml"
+  401:
+    description: You aren't logged in.
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/responses/WrappedReportStatusResponse.yml"
+  404:
+    description: The year hasn't ended yet.
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/responses/WrappedReportStatusResponse.yml"
+  422:
+    description: The year is before 2007 or in the future.
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/responses/WrappedReportStatusResponse.yml"
+  500:
+    description: Building the report failed. It won't be retried until the `Retry-After` header has passed.
+    headers:
+      Retry-After:
+        schema:
+          type: integer
+    content:
+      application/json:
+        schema:
+          $ref: "../../components/schemas/responses/WrappedReportStatusResponse.yml"

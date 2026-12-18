@@ -1,0 +1,38 @@
+type: object
+required:
+  - post_edits
+  - tags_added
+  - tags_removed
+  - notes
+  - wiki_edits
+  - pool_edits
+  - sets_created
+  - comments
+  - comment_score_total
+  - forum_posts
+  - blips
+properties:
+  post_edits:
+    type: integer
+    description: Post versions after the first.
+  tags_added:
+    type: integer
+  tags_removed:
+    type: integer
+  notes:
+    type: integer
+    description: Note versions.
+  wiki_edits:
+    type: integer
+  pool_edits:
+    type: integer
+  sets_created:
+    type: integer
+  comments:
+    type: integer
+  comment_score_total:
+    type: integer
+  forum_posts:
+    type: integer
+  blips:
+    type: integer

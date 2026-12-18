@@ -1,0 +1,17 @@
+type: object
+required:
+  - name
+  - category
+  - share
+  - previous_share
+properties:
+  name:
+    type: string
+  category:
+    $ref: "../enums/TagCategory.yml"
+  share:
+    type: number
+    description: The fraction of your favorites in the year that have this tag.
+  previous_share:
+    type: number
+    description: The fraction of your favorites in the previous year that have this tag.

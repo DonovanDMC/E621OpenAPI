@@ -1,0 +1,18 @@
+type: object
+required:
+  - favorites
+  - uploads
+  - post_edits
+  - comments
+  - member_days
+properties:
+  favorites:
+    type: integer
+  uploads:
+    type: integer
+  post_edits:
+    type: integer
+  comments:
+    type: integer
+  member_days:
+    type: integer

@@ -1,0 +1,16 @@
+type: object
+required:
+  - days
+  - start
+  - end
+properties:
+  days:
+    type: integer
+  start:
+    type: string
+    format: date
+    description: In your time zone.
+  end:
+    type: string
+    format: date
+    description: In your time zone.

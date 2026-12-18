@@ -1,0 +1,22 @@
+type: object
+required:
+  - id
+  - name
+  - level_string
+  - created_at
+  - avatar
+properties:
+  id:
+    type: integer
+  name:
+    type: string
+  level_string:
+    $ref: "../enums/UserLevelName.yml"
+  created_at:
+    type: string
+    format: date-time
+  avatar:
+    allOf:
+      - $ref: "./WrappedPost.yml"
+    type: object
+    nullable: true

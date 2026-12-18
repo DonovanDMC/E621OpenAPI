@@ -1,0 +1,41 @@
+type: object
+required:
+  - id
+  - rating
+  - file_ext
+  - width
+  - height
+  - score
+  - fav_count
+  - is_deleted
+  - image_allowed
+  - preview_url
+  - sample_url
+properties:
+  id:
+    type: integer
+  rating:
+    $ref: "../enums/Rating.yml"
+  file_ext:
+    type: string
+  width:
+    type: integer
+  height:
+    type: integer
+  score:
+    type: integer
+  fav_count:
+    type: integer
+  is_deleted:
+    type: boolean
+  image_allowed:
+    type: boolean
+    description: False if the post is deleted, a flash file, hidden from you, matches your blacklist, or has a tag Wrapped never shows images for.
+  preview_url:
+    type: string
+    nullable: true
+    description: Null unless `image_allowed` is true.
+  sample_url:
+    type: string
+    nullable: true
+    description: Null unless `image_allowed` is true.
